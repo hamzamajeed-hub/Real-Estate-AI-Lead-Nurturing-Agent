@@ -1,868 +1,182 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumen · AI Lead Nurturing</title>
-<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-<style>
-  *, *::before, *::after { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; height: 100%; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    color: #1d1d1f;
-    background: #f5f5f7;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    font-size: 13px;
-    letter-spacing: -0.01em;
-  }
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.14); border-radius: 8px; }
-  ::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.24); }
-  ::-webkit-scrollbar-track { background: transparent; }
-  input { font-family: inherit; }
-  @keyframes lumenFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  @keyframes lumenDot { 0%, 60%, 100% { opacity: 0.25; } 30% { opacity: 1; } }
-  @keyframes lumenPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-
-  /* ---------- Responsive overrides (inline styles need !important) ---------- */
-  /* Tablet and below: tighten fixed sidebars */
-  @media (max-width: 1024px) {
-    [data-r="insights"] { width: 280px !important; }
-    [data-r="segments"] { width: 200px !important; }
-    [data-r="detail-profile"] { width: 300px !important; }
-  }
-
-  /* Phones / small tablets: stack everything vertically, allow scroll */
-  @media (max-width: 760px) {
-    html, body { height: auto !important; }
-
-    /* Root: column layout, natural height, vertical scroll */
-    [data-r="root"] {
-      flex-direction: column !important;
-      height: auto !important;
-      min-height: 100vh !important;
-      width: 100% !important;
-      overflow: visible !important;
-    }
-
-    /* Nav rail becomes a horizontal top bar */
-    [data-r="nav"] {
-      width: 100% !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      border-right: none !important;
-      border-bottom: 1px solid #e9e9ec !important;
-      padding: 8px 12px !important;
-      gap: 6px !important;
-      overflow-x: auto !important;
-    }
-    [data-r="nav-spacer"] { display: none !important; }
-    [data-r="nav-logo"] { margin-bottom: 0 !important; }
-    [data-r="nav-avatar"] { margin-top: 0 !important; }
-
-    /* Screen containers stack their children */
-    [data-r="screen"] {
-      flex-direction: column !important;
-      width: 100% !important;
-    }
-
-    /* Sidebars / panels go full width, natural height */
-    [data-r="segments"],
-    [data-r="insights"],
-    [data-r="detail-profile"] {
-      width: 100% !important;
-      flex: none !important;
-      border-right: none !important;
-      border-left: none !important;
-      border-bottom: 1px solid #e9e9ec !important;
-      overflow-y: visible !important;
-    }
-
-    [data-r="main"],
-    [data-r="conversation"] {
-      width: 100% !important;
-      min-height: 60vh !important;
-    }
-
-    /* Top bars: allow wrap so search + buttons don't overflow */
-    [data-r="topbar"] {
-      height: auto !important;
-      flex-wrap: wrap !important;
-      padding: 12px 16px !important;
-      gap: 10px !important;
-    }
-    [data-r="search"] { width: 100% !important; order: 3; }
-
-    /* Stat tiles wrap 2-up instead of cramming 4 across */
-    [data-r="stats"] {
-      flex-wrap: wrap !important;
-      padding: 14px 16px 4px !important;
-    }
-    [data-r="stats"] > div { flex: 1 1 calc(50% - 6px) !important; min-width: 0 !important; }
-
-    /* Lead list: hide the desktop column header, let rows reflow */
-    [data-r="list-header"], [data-r="list-divider"] { display: none !important; }
-    [data-r="list"] { padding: 4px 12px 24px !important; }
-
-    /* Lead row: keep avatar+name, drop fixed pixel column widths */
-    [data-r="row"] { flex-wrap: wrap !important; gap: 10px !important; }
-    [data-r="row-lead"] { width: auto !important; flex: 1 1 60% !important; }
-    [data-r="row-status"] { width: auto !important; }
-    [data-r="row-score"] { width: 110px !important; }
-    [data-r="row-activity"] { flex: 1 1 100% !important; }
-    [data-r="row-when"] { width: auto !important; }
-
-    /* Conversation messages: wider bubbles on narrow screens */
-    [data-r="messages"] { padding: 16px 14px !important; }
-    [data-r="messages"] div[style*="max-width: 70%"] { max-width: 88% !important; }
-    [data-r="composer"] { padding: 12px 14px 16px !important; }
-
-    /* Handoff: comfortable padding, single-column snapshot, stacked CTAs */
-    [data-r="handoff-body"] { padding: 20px 14px !important; }
-    [data-r="handoff-snapshot"] { grid-template-columns: 1fr !important; }
-    [data-r="handoff-header"] { flex-wrap: wrap !important; }
-    [data-r="handoff-ctas"] { flex-direction: column !important; }
-  }
-</style>
+  <meta charset="utf-8">
+  <title>Bundled Page</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #f5f5f7; display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    #__bundler_loading { position: fixed; bottom: 20px; right: 20px; font: 13px/1.4 -apple-system, BlinkMacSystemFont, sans-serif; color: #666; background: #fff; padding: 8px 14px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.12); z-index: 10000; }
+    #__bundler_thumbnail { position: fixed; inset: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #f5f5f7; z-index: 9999; }
+    #__bundler_thumbnail svg { width: 100%; height: 100%; object-fit: contain; }
+    #__bundler_placeholder { color: #999; font-size: 14px; }
+  </style>
+  <noscript>
+    <style>#__bundler_loading { display: none; }</style>
+    <div style="position:fixed;bottom:12px;left:12px;font:13px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;color:#999;background:rgba(255,255,255,0.9);padding:6px 12px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,0.08);z-index:10000;">
+      This page requires JavaScript to display.
+    </div>
+  </noscript>
 </head>
 <body>
-<div id="root"></div>
+  <div id="__bundler_thumbnail">
+  <svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="90" fill="#f5f5f7"></rect>
+    <rect x="8" y="14" width="30" height="62" rx="6" fill="#fbfbfd" stroke="#e9e9ec"></rect>
+    <rect x="42" y="14" width="46" height="62" rx="6" fill="#ffffff" stroke="#ededf0"></rect>
+    <rect x="92" y="14" width="20" height="62" rx="6" fill="#fbfbfd" stroke="#e9e9ec"></rect>
+    <circle cx="60" cy="10" r="4" fill="#007aff"></circle>
+  </svg>
+</div>
+  <div id="__bundler_loading">Unpacking...</div>
 
-<script type="text/babel" data-presets="react">
-const { useState, useMemo } = React;
+  <script>
+    
+document.addEventListener('DOMContentLoaded', async function() {
+  const loading = document.getElementById('__bundler_loading');
+  function setStatus(msg) { if (loading) loading.textContent = msg; }
 
-/* ---------- helpers ---------- */
+  // Error sink persists across replaceWith since it's on window, not the DOM.
+  window.addEventListener('error', function(e) {
+    var p = document.body || document.documentElement;
+    var d = document.getElementById('__bundler_err') || p.appendChild(document.createElement('div'));
+    d.id = '__bundler_err';
+    d.style.cssText = 'position:fixed;bottom:12px;left:12px;right:12px;font:12px/1.4 ui-monospace,monospace;background:#2a1215;color:#ff8a80;padding:10px 14px;border-radius:8px;border:1px solid #5c2b2e;z-index:99999;white-space:pre-wrap;max-height:40vh;overflow:auto';
+    d.textContent = (d.textContent ? d.textContent + String.fromCharCode(10) : '') +
+      '[bundle] ' + (e.message || e.type) +
+      (e.filename ? ' (' + e.filename.slice(0, 60) + ':' + e.lineno + ')' : '');
+  }, true);
 
-// Parse an inline CSS string ("a:b; c:d") into a React style object.
-function st(cssText) {
-  const out = {};
-  if (!cssText) return out;
-  cssText.split(';').forEach(decl => {
-    const i = decl.indexOf(':');
-    if (i === -1) return;
-    const prop = decl.slice(0, i).trim();
-    const val = decl.slice(i + 1).trim();
-    if (!prop) return;
-    const key = prop.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-    out[key] = val;
-  });
-  return out;
-}
+  try {
+    const manifestEl = document.querySelector('script[type="__bundler/manifest"]');
+    const templateEl = document.querySelector('script[type="__bundler/template"]');
+    if (!manifestEl || !templateEl) {
+      setStatus('Error: missing bundle data');
+      console.error('[bundler] Missing script tags — manifestEl:', !!manifestEl, 'templateEl:', !!templateEl);
+      return;
+    }
 
-// Div that supports a hover style string (mirrors the design's style-hover).
-function Box({ style, hover, onClick, title, children, ...rest }) {
-  const [h, setH] = useState(false);
-  const base = st(style);
-  const merged = h && hover ? { ...base, ...st(hover) } : base;
-  return (
-    <div
-      {...rest}
-      style={merged}
-      title={title}
-      onClick={onClick}
-      onMouseEnter={hover ? () => setH(true) : undefined}
-      onMouseLeave={hover ? () => setH(false) : undefined}
-    >
-      {children}
-    </div>
-  );
-}
+    const manifest = JSON.parse(manifestEl.textContent);
+    let template = JSON.parse(templateEl.textContent);
 
-// Inline SVG icon rendered from raw markup (avoids attribute case conversion).
-function Icon({ html, style }) {
-  return <span style={{ display: 'inline-flex', ...(style || {}) }} dangerouslySetInnerHTML={{ __html: html }} />;
-}
+    const uuids = Object.keys(manifest);
+    setStatus('Unpacking ' + uuids.length + ' assets...');
 
-const ICONS = {
-  inbox: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v9h-5l-2 3h-4l-2-3H3z"/></svg>',
-  pipeline: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="5" y1="6" x2="19" y2="6"/><line x1="5" y1="12" x2="14" y2="12"/><line x1="5" y1="18" x2="10" y2="18"/></svg>',
-  automations: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.4 6H15a3 3 0 0 1 3 3v6.6"/></svg>',
-  analytics: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><rect x="7" y="11" width="3" height="5" rx="0.5"/><rect x="13" y="8" width="3" height="8" rx="0.5"/></svg>',
-  settings: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>',
-  search: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a1a1a6" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>',
-  plus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
-  back: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
-  email: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l9 7 9-7"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg>',
-  call: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L20 13l1 4v0a2 2 0 0 1-2 2A16 16 0 0 1 4 6a2 2 0 0 1 1-2z"/></svg>',
-  arrow: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>',
-  info: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#007aff" stroke-width="2" stroke-linecap="round" style="flex:none; margin-top:1px;"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>',
-  send: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>',
-  check: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:1px;"><path d="M20 6L9 17l-5-5"/></svg>',
-};
+    const blobUrls = {};
+    await Promise.all(uuids.map(async (uuid) => {
+      const entry = manifest[uuid];
+      try {
+        const binaryStr = atob(entry.data);
+        const bytes = new Uint8Array(binaryStr.length);
+        for (let i = 0; i < binaryStr.length; i++) bytes[i] = binaryStr.charCodeAt(i);
 
-/* ---------- data + domain logic (ported from the design) ---------- */
+        let finalBytes = bytes;
+        if (entry.compressed) {
+          if (typeof DecompressionStream !== 'undefined') {
+            const ds = new DecompressionStream('gzip');
+            const writer = ds.writable.getWriter();
+            const reader = ds.readable.getReader();
+            writer.write(bytes);
+            writer.close();
+            const chunks = [];
+            let totalLen = 0;
+            while (true) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              chunks.push(value);
+              totalLen += value.length;
+            }
+            finalBytes = new Uint8Array(totalLen);
+            let offset = 0;
+            for (const chunk of chunks) { finalBytes.set(chunk, offset); offset += chunk.length; }
+          } else {
+            console.warn('DecompressionStream not available, asset ' + uuid + ' may not render');
+          }
+        }
 
-function leadsData() {
-  return [
-    { id:'l1', name:'Marcus Chen', source:'WhatsApp', location:'Austin, TX', status:'hot', score:92, byAria:true, needsReply:true, time:'2m', snippet:'Can we tour the Mueller listing this Saturday?',
-      facts:[{label:'Budget',value:'$1.2M – $1.5M'},{label:'Timeline',value:'Within 30 days'},{label:'Pre-approved',value:'Yes · $1.4M'},{label:'Looking for',value:'4bd single-family'}],
-      scoreReason:'Pre-approved, tight timeline, and actively requesting tours.',
-      intentSummary:'Marcus is a high-intent buyer relocating for a new role at month-end. He is pre-approved at $1.4M, has toured two comps online, and explicitly asked to see the Mueller property this weekend. He responds within minutes and has no agent yet — move fast.',
-      timeline:[
-        {dot:'#34c759',title:'Requested a Saturday tour',detail:'Asked Aria about the Mueller 4bd listing',time:'2 minutes ago'},
-        {dot:'#007aff',title:'Aria qualified budget & timeline',detail:'Confirmed $1.4M pre-approval and 30-day move',time:'Today, 8:14 AM'},
-        {dot:'#007aff',title:'Aria sent 3 matching listings',detail:'Mueller, Tarrytown, and Zilker matches',time:'Yesterday, 6:40 PM'},
-        {dot:'#8e8e93',title:'Lead captured',detail:'Inbound via WhatsApp from Zillow ad',time:'3 days ago'}
-      ],
-      thread:[
-        {from:'aria',text:'Hi Marcus! I’m Aria from Hill Country Realty. I saw you were looking at homes in central Austin — happy to help you find the right fit. What’s your ideal budget range?',time:'Mon 6:32 PM'},
-        {from:'lead',text:'Hey! Looking somewhere around 1.2 to 1.5M. Relocating for work next month so kind of on a clock.',time:'Mon 6:38 PM'},
-        {from:'aria',text:'Perfect, that opens up some great options in Mueller and Tarrytown. Are you pre-approved yet, and how many bedrooms do you need?',time:'Mon 6:39 PM',reasoning:'Confirming financing + must-haves to score qualification. Budget + timeline already strong signals.'},
-        {from:'lead',text:'Pre-approved up to 1.4M. Need 4 bedrooms, ideally a yard for the dog.',time:'Mon 6:45 PM'},
-        {from:'aria',text:'Got it — I’ll send three 4-bedroom homes with yards in your range right now. The Mueller one is brand new to market and checks every box.',time:'Mon 6:47 PM'},
-        {from:'lead',text:'Can we tour the Mueller listing this Saturday?',time:'2m ago'}
-      ],
-      suggested:[
-        'Absolutely — Saturday works! I have 10:30 AM or 2:00 PM open at the Mueller home. Which suits you better?',
-        'Yes! Before I lock in Saturday, would you like to see the Tarrytown home in the same trip? It’s 8 minutes away.'
-      ],
-      talkingPoints:[
-        'Confirm the Saturday tour time immediately — he’s ready and competing listings move fast in Mueller.',
-        'He’s pre-approved at $1.4M, so the Mueller listing at $1.39M is right at the ceiling — anchor on value, not price.',
-        'Relocating for work in 30 days — emphasize quick-close logistics and remote document signing.',
-        'Has a dog — the fenced yard is a strong emotional hook worth leading with on the tour.'
-      ]
-    },
-    { id:'l2', name:'Priya Raman', source:'Website Form', location:'Seattle, WA', status:'hot', score:88, byAria:true, needsReply:true, time:'18m', snippet:'Aria scheduled a callback for 4 PM today' },
-    { id:'l3', name:'Elena Vasquez', source:'Zillow', location:'Miami, FL', status:'hot', score:79, byAria:true, needsReply:false, time:'1h', snippet:'Asked about waterfront condos over $2M' },
-    { id:'l4', name:'Lisa Wong', source:'Zillow', location:'San Diego, CA', status:'hot', score:84, byAria:true, needsReply:true, time:'1h', snippet:'Wants a second viewing of the La Jolla home' },
-    { id:'l5', name:'Anthony Russo', source:'CRM Import', location:'Boston, MA', status:'warm', score:67, byAria:true, needsReply:false, time:'3h', snippet:'Aria nurturing — comparing two neighborhoods' },
-    { id:'l6', name:'David Okafor', source:'Facebook Ad', location:'Denver, CO', status:'warm', score:64, byAria:true, needsReply:false, time:'5h', snippet:'Still deciding on timeline, leaning Q3' },
-    { id:'l7', name:'Sarah Mitchell', source:'Realtor.com', location:'Phoenix, AZ', status:'warm', score:58, byAria:true, needsReply:false, time:'Yesterday', snippet:'Re-engaged after Aria’s follow-up sequence' },
-    { id:'l8', name:'James Park', source:'Website Form', location:'Portland, OR', status:'warm', score:51, byAria:true, needsReply:false, time:'Yesterday', snippet:'Browsing 3bd homes, no budget confirmed yet' },
-    { id:'l9', name:'Tom Bradley', source:'WhatsApp', location:'Tampa, FL', status:'cold', score:31, byAria:true, needsReply:false, time:'2d', snippet:'In reactivation drip — opened 2 emails' },
-    { id:'l10', name:'Rachel Green', source:'Facebook Ad', location:'Nashville, TN', status:'cold', score:22, byAria:false, needsReply:false, time:'4d', snippet:'Just exploring, no timeline shared' }
-  ];
-}
+        blobUrls[uuid] = URL.createObjectURL(new Blob([finalBytes], { type: entry.mime }));
+      } catch (err) {
+        console.error('Failed to decode asset ' + uuid + ':', err);
+        blobUrls[uuid] = URL.createObjectURL(new Blob([], { type: entry.mime }));
+      }
+    }));
 
-function statusMap(s) {
-  if (s === 'hot') return { color:'#1fae54', bg:'rgba(52,199,89,0.12)', label:'HOT' };
-  if (s === 'warm') return { color:'#d98a00', bg:'rgba(245,166,35,0.14)', label:'WARM' };
-  return { color:'#8e8e93', bg:'rgba(142,142,147,0.14)', label:'COLD' };
-}
+    const extResEl = document.querySelector('script[type="__bundler/ext_resources"]');
+    const extResources = extResEl ? JSON.parse(extResEl.textContent) : [];
+    const resourceMap = {};
+    for (const entry of extResources) {
+      if (blobUrls[entry.uuid]) resourceMap[entry.id] = blobUrls[entry.uuid];
+    }
 
-function avatarPalette(i) {
-  const p = [
-    ['#e3effd','#0a6bd6'],['#fde7ef','#c2185b'],['#eaf6ec','#1fae54'],
-    ['#fff2dd','#b87503'],['#eee9fb','#6033c6'],['#e6f4f6','#0a7d8c'],
-    ['#fde9e7','#c0392b'],['#eef0f5','#42526e'],['#f0eafb','#7b2fc6'],['#e8f0fe','#1d4ed8']
-  ];
-  return p[i % p.length];
-}
+    setStatus('Rendering...');
+    for (const uuid of uuids) template = template.split(uuid).join(blobUrls[uuid]);
 
-function initials(name) {
-  return name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
-}
+    // Strip integrity + crossorigin — blob URLs from a file:// document inherit
+    // a null origin, so crossorigin forces a CORS fetch that SRI then rejects.
+    // The manifest bytes are ours; SRI protects against CDN compromise, not this.
+    template = template.replace(/\s+integrity="[^"]*"/gi, '').replace(/\s+crossorigin="[^"]*"/gi, '');
 
-function decorateMsg(m) {
-  const isLead = m.from === 'lead';
-  const isAria = m.from === 'aria';
-  const senderName = isLead ? '' : (isAria ? 'Aria' : 'You');
-  return {
-    align: isLead ? 'flex-start' : 'flex-end',
-    sender: senderName,
-    showSender: !isLead,
-    senderColor: isAria ? '#007aff' : '#34c759',
-    bubbleBg: isLead ? '#ffffff' : (isAria ? '#eef4ff' : '#34c759'),
-    bubbleColor: isLead ? '#1d1d1f' : (isAria ? '#16306b' : '#ffffff'),
-    bubbleBorder: isLead ? '1px solid #e9e9ec' : 'none',
-    radius: isLead ? '4px 14px 14px 14px' : '14px 4px 14px 14px',
-    text: m.text,
-    time: m.time,
-    reasoning: m.reasoning || ''
-  };
-}
+    const resourceScript = '<script>window.__resources = ' +
+      JSON.stringify(resourceMap).split('</' + 'script>').join('<\\/' + 'script>') +
+      ';</' + 'script>';
+    // Inject after <head> so the DOCTYPE stays first; prepending the script
+    // would push the parser into quirks mode. DOMParser always emits a <head>
+    // (synthesizing one if the source HTML omitted it) but may carry
+    // attributes through, so match the full opening tag. slice() rather than
+    // replace() keeps us clear of $-pattern substitution in resourceScript.
+    const headOpen = template.match(/<head[^>]*>/i);
+    if (headOpen) {
+      const i = headOpen.index + headOpen[0].length;
+      template = template.slice(0, i) + resourceScript + template.slice(i);
+    }
 
-/* ---------- app ---------- */
-
-function App() {
-  const [state, setState] = useState({
-    screen: 'dashboard',
-    selectedId: 'l1',
-    filter: 'all',
-    aiOn: true,
-    draft: '',
-    threads: null
-  });
-  const set = patch => setState(s => ({ ...s, ...patch }));
-
-  function decorate(ld, i) {
-    const sm = statusMap(ld.status);
-    const av = avatarPalette(i);
-    return Object.assign({}, ld, {
-      statusColor: sm.color, statusBg: sm.bg, statusLabel: sm.label,
-      avatarBg: av[0], avatarColor: av[1],
-      initials: initials(ld.name),
-      scorePct: ld.score + '%',
-      gaugeGradient: 'conic-gradient(' + sm.color + ' ' + (ld.score * 3.6) + 'deg, #eaeaee 0deg)',
-      onClick: () => set({ screen: 'detail', selectedId: ld.id, aiOn: true, draft: '' })
-    });
+    // Parse the template and swap the root element. Scripts inserted via
+    // DOMParser/replaceWith are inert per spec — re-create each with
+    // createElement so they execute, awaiting onload for src scripts to
+    // preserve ordering (React before ReactDOM before Babel before text/babel).
+    const doc = new DOMParser().parseFromString(template, 'text/html');
+    document.documentElement.replaceWith(doc.documentElement);
+    const dead = Array.from(document.scripts);
+    for (const old of dead) {
+      const s = document.createElement('script');
+      for (const a of old.attributes) s.setAttribute(a.name, a.value);
+      s.textContent = old.textContent;
+      // text/babel scripts with a src: fetch and inline. transformScriptTags
+      // does XHR against the src, but blob:null/ from a file:// origin is
+      // silently dropped. Inlining makes it a plain inline babel script,
+      // which transformScriptTags handles unconditionally.
+      if ((s.type === 'text/babel' || s.type === 'text/jsx') && s.src) {
+        const r = await fetch(s.src);
+        s.textContent = await r.text();
+        s.removeAttribute('src');
+      }
+      const p = s.src ? new Promise(function(r) { s.onload = s.onerror = r; }) : null;
+      old.replaceWith(s);
+      if (p) await p;
+    }
+    // Babel standalone auto-transforms type=text/babel on DOMContentLoaded,
+    // which fired before we swapped the document. Trigger manually if present.
+    if (window.Babel && typeof window.Babel.transformScriptTags === 'function') {
+      window.Babel.transformScriptTags();
+    }
+  } catch (err) {
+    setStatus('Error unpacking: ' + err.message);
+    console.error('Bundle unpack error:', err);
   }
+});
 
-  function getThread(ld) {
-    if (state.threads && state.threads[ld.id]) return state.threads[ld.id];
-    if (ld.thread) return ld.thread;
-    return [
-      {from:'aria',text:'Hi ' + ld.name.split(' ')[0] + '! I’m Aria. I saw your interest in homes around ' + ld.location + ' — what budget range are you working with?',time:'2d ago'},
-      {from:'lead',text:'Hi! Still figuring that out, just starting to look around.',time:'2d ago'},
-      {from:'aria',text:'No problem at all — I’ll send a few options across price points so you can get a feel for the market. Any must-haves like bedrooms or a yard?',time:'2d ago',reasoning:'Early-stage lead. Keeping it low-pressure while gathering must-haves to refine scoring.'}
-    ];
-  }
+  </script>
 
-  function send() {
-    if (state.aiOn) return;
-    const text = state.draft.trim();
-    if (!text) return;
-    const sel = leadsData().find(l => l.id === state.selectedId);
-    const base = (state.threads && state.threads[state.selectedId]) || getThread(decorate(sel, 0));
-    const next = base.concat([{ from:'agent', text, time:'now' }]);
-    const threads = Object.assign({}, state.threads, { [state.selectedId]: next });
-    set({ threads, draft: '' });
-  }
+  <script type="__bundler/manifest">
+{"657ff9e4-5f8d-4bd2-b173-6c1a3c285292":{"mime":"text/javascript","compressed":true,"data":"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"}}
+  </script>
 
-  /* ----- derived values (renderVals) ----- */
-  const v = useMemo(() => {
-    const raw = leadsData();
-    const leads = raw.map((l, i) => decorate(l, i));
-    const byId = {};
-    leads.forEach(l => byId[l.id] = l);
-    const sel = byId[state.selectedId] || leads[0];
+  <script type="__bundler/ext_resources">
+[]
+  </script>
 
-    const counts = {
-      all: leads.length,
-      hot: leads.filter(l => l.status === 'hot').length,
-      warm: leads.filter(l => l.status === 'warm').length,
-      cold: leads.filter(l => l.status === 'cold').length,
-      needs: leads.filter(l => l.needsReply).length
-    };
-
-    const segDefs = [
-      {key:'all',label:'All leads',dot:'#c7c7cc',count:counts.all},
-      {key:'needs',label:'Needs reply',dot:'#007aff',count:counts.needs},
-      {key:'hot',label:'Hot',dot:'#34c759',count:counts.hot},
-      {key:'warm',label:'Warm',dot:'#f5a623',count:counts.warm},
-      {key:'cold',label:'Cold',dot:'#c7c7cc',count:counts.cold}
-    ];
-    const segments = segDefs.map(s => {
-      const active = state.filter === s.key;
-      return Object.assign({}, s, {
-        onClick: () => set({ filter: s.key }),
-        rowStyle: 'display:flex; align-items:center; justify-content:space-between; padding:8px 8px; font-size:12.5px; font-weight:' + (active?'600':'500') + '; color:' + (active?'#1d1d1f':'#48484a') + '; background:' + (active?'#eef0f3':'transparent') + '; border-radius:7px; cursor:pointer; margin-bottom:1px;'
-      });
-    });
-
-    let visibleLeads = leads;
-    const f = state.filter;
-    if (f === 'needs') visibleLeads = leads.filter(l => l.needsReply);
-    else if (f === 'hot' || f === 'warm' || f === 'cold') visibleLeads = leads.filter(l => l.status === f);
-
-    const sources = [
-      {label:'Zillow',count:3},{label:'WhatsApp',count:2},{label:'Website Form',count:2},
-      {label:'Facebook Ad',count:2},{label:'Realtor.com',count:1}
-    ];
-
-    const stats = [
-      {label:'Hot',value:counts.hot,delta:'+2',deltaColor:'#1fae54',dot:'#34c759'},
-      {label:'Warm',value:counts.warm,delta:'+1',deltaColor:'#1fae54',dot:'#f5a623'},
-      {label:'Cold',value:counts.cold,delta:'−1',deltaColor:'#86868b',dot:'#c7c7cc'},
-      {label:'Needs reply',value:counts.needs,delta:'now',deltaColor:'#007aff',dot:'#007aff'}
-    ];
-
-    const suggestions = [
-      {accent:'#34c759',title:'Marcus Chen wants a Saturday tour',body:'Hot lead, pre-approved at $1.4M. Confirm the time before a competitor does.',onClick:()=>set({screen:'detail',selectedId:'l1',aiOn:true,draft:''})},
-      {accent:'#34c759',title:'Lisa Wong requested a 2nd viewing',body:'La Jolla home. She’s signaling strong buying intent — worth a personal call.',onClick:()=>set({screen:'detail',selectedId:'l4',aiOn:true,draft:''})},
-      {accent:'#f5a623',title:'Anthony Russo is comparing areas',body:'Aria is nurturing, but a neighborhood guide from you could tip him hot.',onClick:()=>set({screen:'detail',selectedId:'l5',aiOn:true,draft:''})}
-    ];
-
-    const thread = getThread(sel);
-    const messages = thread.map(m => decorateMsg(m));
-    const suggestedReplies = (sel.suggested || [
-      'Happy to help you narrow things down — want me to set up a quick call this week?',
-      'I can send a tailored shortlist for ' + sel.location + '. Should I focus on a particular neighborhood?'
-    ]).map(t => ({ text:t, onClick: () => set({ aiOn:false, draft:t }) }));
-
-    const aiOn = state.aiOn;
-
-    const talkingPoints = sel.talkingPoints || [
-      'Lead is still early-stage — focus on building rapport over closing.',
-      'Confirm budget and timeline, which Aria hasn’t fully captured yet.',
-      'Offer a curated shortlist for ' + sel.location + ' to re-engage.'
-    ];
-    const recap = thread.slice(-3).map(m => {
-      const d = decorateMsg(m);
-      return { align:d.align, sender: m.from==='lead'? sel.name.split(' ')[0] : d.sender, senderColor:d.senderColor, bubbleBg:d.bubbleBg, bubbleColor:d.bubbleColor, bubbleBorder:d.bubbleBorder, text:d.text };
-    });
-
-    const navInboxStyle = 'width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:' + (state.screen==='dashboard'?'#007aff':'#86868b') + '; background:' + (state.screen==='dashboard'?'#e8f0fe':'transparent') + '; cursor:pointer;';
-
-    const composerDisabled = aiOn;
-    return {
-      isDashboard: state.screen === 'dashboard',
-      isDetail: state.screen === 'detail',
-      isHandoff: state.screen === 'handoff',
-      navInboxStyle,
-      segments, sources, stats, visibleLeads, suggestions,
-      briefing: 'Good morning, Jordan. You have ' + counts.hot + ' hot leads waiting — Marcus Chen and Lisa Wong both want tours this weekend. I qualified 47 new leads overnight and moved 3 from warm to hot. Marcus is your highest-priority reply right now.',
-      sel,
-      messages, suggestedReplies, aiOn,
-      talkingPoints, recap,
-      draft: state.draft,
-      composerBg: aiOn ? '#f7f7f9' : '#ffffff',
-      composerBorder: aiOn ? '#ededf0' : '#cfd8e8',
-      composerPlaceholder: aiOn ? 'Aria is handling this conversation — switch to “You handle” to type' : 'Type your reply to ' + sel.name.split(' ')[0] + '…',
-      composerDisabled,
-      sendBtnStyle: 'width:34px; height:34px; flex:none; border-radius:9px; display:flex; align-items:center; justify-content:center; color:#fff; background:' + ((!aiOn && state.draft.trim()) ? '#007aff' : '#c7c7cc') + '; cursor:' + ((!aiOn && state.draft.trim()) ? 'pointer' : 'default') + ';',
-      aiTabStyle: 'display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:6px 11px; border-radius:7px; cursor:pointer; color:' + (aiOn?'#1d1d1f':'#86868b') + '; background:' + (aiOn?'#fff':'transparent') + '; box-shadow:' + (aiOn?'0 1px 2px rgba(0,0,0,0.08)':'none') + ';',
-      humanTabStyle: 'font-size:12px; font-weight:600; padding:6px 11px; border-radius:7px; cursor:pointer; color:' + (!aiOn?'#1d1d1f':'#86868b') + '; background:' + (!aiOn?'#fff':'transparent') + '; box-shadow:' + (!aiOn?'0 1px 2px rgba(0,0,0,0.08)':'none') + ';'
-    };
-  }, [state]);
-
-  const goDashboard = () => set({ screen: 'dashboard' });
-  const openHandoff = () => set({ screen: 'handoff' });
-  const backToDetail = () => set({ screen: 'detail' });
-  const acceptHandoff = () => set({ screen: 'detail', aiOn: false });
-  const onKey = e => { if (e.key === 'Enter') send(); };
-
-  return (
-    <div data-r="root" style={st('height:100vh; width:100vw; display:flex; overflow:hidden; background:#f5f5f7;')}>
-
-      {/* ICON NAV RAIL */}
-      <div data-r="nav" style={st('width:60px; flex:none; background:#fbfbfd; border-right:1px solid #e9e9ec; display:flex; flex-direction:column; align-items:center; padding:14px 0; gap:4px;')}>
-        <div data-r="nav-logo" style={st('width:30px; height:30px; border-radius:9px; background:#007aff; display:flex; align-items:center; justify-content:center; margin-bottom:14px; box-shadow:0 2px 6px rgba(0,122,255,0.35);')}>
-          <div style={st('width:11px; height:11px; border-radius:50%; background:#fff;')}></div>
-        </div>
-        <div onClick={goDashboard} title="Inbox" style={st(v.navInboxStyle)}><Icon html={ICONS.inbox} /></div>
-        <div title="Pipeline" style={st('width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#86868b; cursor:pointer;')}><Icon html={ICONS.pipeline} /></div>
-        <div title="Automations" style={st('width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#86868b; cursor:pointer;')}><Icon html={ICONS.automations} /></div>
-        <div title="Analytics" style={st('width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#86868b; cursor:pointer;')}><Icon html={ICONS.analytics} /></div>
-        <div data-r="nav-spacer" style={st('flex:1;')}></div>
-        <div title="Settings" style={st('width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#86868b; cursor:pointer;')}><Icon html={ICONS.settings} /></div>
-        <div data-r="nav-avatar" style={st('width:30px; height:30px; border-radius:50%; background:#1d1d1f; color:#fff; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; margin-top:8px;')}>JA</div>
-      </div>
-
-      {/* ================= DASHBOARD ================= */}
-      {v.isDashboard && (
-      <div data-r="screen" style={st('flex:1; display:flex; min-width:0;')}>
-
-        {/* SEGMENTS SIDEBAR */}
-        <div data-r="segments" style={st('width:232px; flex:none; background:#fbfbfd; border-right:1px solid #e9e9ec; display:flex; flex-direction:column; padding:16px 12px;')}>
-          <div style={st('display:flex; align-items:center; gap:8px; padding:0 8px 14px;')}>
-            <span style={st('font-size:15px; font-weight:700; letter-spacing:-0.02em;')}>Lumen</span>
-            <span style={st('font-size:9px; font-weight:700; color:#007aff; background:rgba(0,122,255,0.1); padding:2px 6px; border-radius:5px; letter-spacing:0.02em;')}>AI</span>
-          </div>
-          <div style={st('font-size:10.5px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.06em; padding:6px 8px;')}>Views</div>
-          {v.segments.map(seg => (
-            <Box key={seg.key} onClick={seg.onClick} style={seg.rowStyle}>
-              <span style={st('display:flex; align-items:center; gap:9px;')}>
-                <span style={st(`width:7px; height:7px; border-radius:50%; background:${seg.dot};`)}></span>
-                {seg.label}
-              </span>
-              <span style={st('font-size:11px; color:#a1a1a6; font-variant-numeric:tabular-nums;')}>{seg.count}</span>
-            </Box>
-          ))}
-          <div style={st('height:1px; background:#e9e9ec; margin:14px 8px;')}></div>
-          <div style={st('font-size:10.5px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.06em; padding:6px 8px;')}>Sources</div>
-          {v.sources.map(src => (
-            <Box key={src.label} style={'display:flex; align-items:center; justify-content:space-between; padding:7px 8px; font-size:12.5px; color:#48484a; border-radius:7px; cursor:pointer;'} hover={'background:#f0f0f3;'}>
-              <span>{src.label}</span>
-              <span style={st('font-size:11px; color:#a1a1a6; font-variant-numeric:tabular-nums;')}>{src.count}</span>
-            </Box>
-          ))}
-          <div style={st('flex:1;')}></div>
-          <div style={st('display:flex; align-items:center; gap:8px; padding:9px 10px; background:#f0f0f3; border-radius:10px;')}>
-            <span style={st('width:6px; height:6px; border-radius:50%; background:#34c759; animation:lumenPulse 2s ease infinite;')}></span>
-            <span style={st('font-size:11.5px; color:#48484a; font-weight:500;')}>Aria is online</span>
-          </div>
-        </div>
-
-        {/* MAIN LIST AREA */}
-        <div data-r="main" style={st('flex:1; min-width:0; display:flex; flex-direction:column; background:#ffffff;')}>
-          {/* top bar */}
-          <div data-r="topbar" style={st('height:56px; flex:none; border-bottom:1px solid #ededf0; display:flex; align-items:center; padding:0 22px; gap:16px;')}>
-            <div style={st('display:flex; flex-direction:column;')}>
-              <span style={st('font-size:16px; font-weight:600; letter-spacing:-0.02em;')}>Lead Inbox</span>
-            </div>
-            <div style={st('flex:1;')}></div>
-            <div data-r="search" style={st('display:flex; align-items:center; gap:7px; background:#f5f5f7; border-radius:9px; padding:7px 11px; width:240px;')}>
-              <Icon html={ICONS.search} />
-              <span style={st('font-size:12.5px; color:#a1a1a6;')}>Search leads</span>
-              <span style={st('flex:1;')}></span>
-              <span style={st('font-size:11px; color:#c7c7cc; border:1px solid #e0e0e4; border-radius:4px; padding:1px 5px;')}>⌘K</span>
-            </div>
-            <div style={st('display:flex; align-items:center; gap:6px; background:#007aff; color:#fff; padding:8px 13px; border-radius:9px; font-size:12.5px; font-weight:600; cursor:pointer; box-shadow:0 1px 3px rgba(0,122,255,0.3);')}>
-              <Icon html={ICONS.plus} />
-              New lead
-            </div>
-          </div>
-
-          {/* stat tiles */}
-          <div data-r="stats" style={st('display:flex; gap:12px; padding:16px 22px 4px;')}>
-            {v.stats.map(stx => (
-              <div key={stx.label} style={st('flex:1; border:1px solid #ededf0; border-radius:12px; padding:13px 15px; display:flex; flex-direction:column; gap:6px; background:#fff;')}>
-                <span style={st('font-size:11.5px; color:#86868b; font-weight:500; display:flex; align-items:center; gap:6px;')}>
-                  <span style={st(`width:7px; height:7px; border-radius:50%; background:${stx.dot};`)}></span>{stx.label}
-                </span>
-                <div style={st('display:flex; align-items:baseline; gap:7px;')}>
-                  <span style={st('font-size:24px; font-weight:600; letter-spacing:-0.03em; font-variant-numeric:tabular-nums;')}>{stx.value}</span>
-                  <span style={st(`font-size:11.5px; font-weight:600; color:${stx.deltaColor};`)}>{stx.delta}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* list header */}
-          <div data-r="list-header" style={st('display:flex; align-items:center; padding:14px 22px 8px; gap:14px; font-size:10.5px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.05em;')}>
-            <span style={st('width:230px;')}>Lead</span>
-            <span style={st('width:96px;')}>Status</span>
-            <span style={st('width:120px;')}>Score</span>
-            <span style={st('flex:1;')}>Latest activity</span>
-            <span style={st('width:62px; text-align:right;')}>When</span>
-          </div>
-          <div data-r="list-divider" style={st('height:1px; background:#ededf0; margin:0 22px;')}></div>
-
-          {/* rows */}
-          <div data-r="list" style={st('flex:1; overflow-y:auto; padding:4px 12px 16px;')}>
-            {v.visibleLeads.map(ld => (
-              <Box key={ld.id} onClick={ld.onClick} data-r="row" style={'display:flex; align-items:center; gap:14px; padding:11px 10px; border-radius:10px; cursor:pointer; border-bottom:1px solid #f4f4f6;'} hover={'background:#f7f9fc;'}>
-                {/* lead */}
-                <div data-r="row-lead" style={st(`width:230px; display:flex; align-items:center; gap:11px; min-width:0;`)}>
-                  <div style={st(`width:34px; height:34px; flex:none; border-radius:50%; background:${ld.avatarBg}; color:${ld.avatarColor}; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600;`)}>{ld.initials}</div>
-                  <div style={st('min-width:0;')}>
-                    <div style={st('font-size:13.5px; font-weight:600; letter-spacing:-0.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;')}>{ld.name}</div>
-                    <div style={st('font-size:11.5px; color:#a1a1a6; display:flex; align-items:center; gap:5px; white-space:nowrap;')}>{ld.source} · {ld.location}</div>
-                  </div>
-                </div>
-                {/* status */}
-                <div data-r="row-status" style={st('width:96px;')}>
-                  <span style={st(`font-size:10.5px; font-weight:700; letter-spacing:0.04em; color:${ld.statusColor}; background:${ld.statusBg}; padding:4px 9px; border-radius:6px;`)}>{ld.statusLabel}</span>
-                </div>
-                {/* score */}
-                <div data-r="row-score" style={st('width:120px; display:flex; align-items:center; gap:9px;')}>
-                  <div style={st('flex:1; height:5px; background:#eeeef1; border-radius:3px; overflow:hidden;')}>
-                    <div style={st(`height:100%; width:${ld.scorePct}; background:${ld.statusColor}; border-radius:3px;`)}></div>
-                  </div>
-                  <span style={st('font-size:12px; font-weight:600; color:#48484a; font-variant-numeric:tabular-nums; width:20px;')}>{ld.score}</span>
-                </div>
-                {/* activity */}
-                <div data-r="row-activity" style={st('flex:1; min-width:0; display:flex; align-items:center; gap:8px;')}>
-                  {ld.byAria && (
-                    <span style={st('font-size:9.5px; font-weight:700; color:#007aff; background:rgba(0,122,255,0.09); padding:2px 6px; border-radius:5px; flex:none;')}>ARIA</span>
-                  )}
-                  <span style={st('font-size:12.5px; color:#6e6e73; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;')}>{ld.snippet}</span>
-                </div>
-                {/* when */}
-                <div data-r="row-when" style={st('width:62px; text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:3px;')}>
-                  <span style={st('font-size:11.5px; color:#a1a1a6; font-variant-numeric:tabular-nums;')}>{ld.time}</span>
-                  {ld.needsReply && (
-                    <span style={st('width:6px; height:6px; border-radius:50%; background:#007aff;')}></span>
-                  )}
-                </div>
-              </Box>
-            ))}
-          </div>
-        </div>
-
-        {/* AI INSIGHTS PANEL */}
-        <div data-r="insights" style={st('width:328px; flex:none; background:#fbfbfd; border-left:1px solid #e9e9ec; display:flex; flex-direction:column; overflow-y:auto;')}>
-          <div style={st('padding:18px 18px 14px; border-bottom:1px solid #ededf0;')}>
-            <div style={st('display:flex; align-items:center; gap:10px;')}>
-              <div style={st('width:32px; height:32px; border-radius:10px; background:linear-gradient(135deg,#0a84ff,#0040dd); display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,122,255,0.3);')}>
-                <div style={st('width:12px; height:12px; border-radius:50%; border:2.5px solid #fff;')}></div>
-              </div>
-              <div>
-                <div style={st('font-size:13.5px; font-weight:700; letter-spacing:-0.01em;')}>Aria</div>
-                <div style={st('font-size:11px; color:#86868b;')}>Your AI lead assistant</div>
-              </div>
-            </div>
-          </div>
-
-          <div style={st('padding:16px 18px;')}>
-            <div style={st('font-size:10.5px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:9px;')}>Morning briefing</div>
-            <div style={st('font-size:13px; line-height:1.55; color:#3a3a3c;')}>{v.briefing}</div>
-          </div>
-
-          <div style={st('padding:0 18px 16px;')}>
-            <div style={st('font-size:10.5px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px;')}>Needs your attention</div>
-            {v.suggestions.map((sg, idx) => (
-              <Box key={idx} onClick={sg.onClick} style={'display:flex; gap:11px; padding:12px; border:1px solid #ededf0; border-radius:12px; margin-bottom:9px; cursor:pointer; background:#fff;'} hover={'border-color:#d2d2d7; background:#fafafd;'}>
-                <div style={st(`width:6px; flex:none; border-radius:3px; background:${sg.accent};`)}></div>
-                <div style={st('min-width:0;')}>
-                  <div style={st('font-size:12.5px; font-weight:600; margin-bottom:3px;')}>{sg.title}</div>
-                  <div style={st('font-size:11.5px; color:#86868b; line-height:1.45;')}>{sg.body}</div>
-                </div>
-              </Box>
-            ))}
-          </div>
-
-          <div style={st('padding:0 18px 22px;')}>
-            <div style={st('font-size:10.5px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px;')}>Today, handled by Aria</div>
-            <div style={st('display:flex; gap:10px;')}>
-              <div style={st('flex:1; border:1px solid #ededf0; border-radius:11px; padding:12px; background:#fff;')}>
-                <div style={st('font-size:21px; font-weight:600; letter-spacing:-0.03em;')}>47</div>
-                <div style={st('font-size:11px; color:#86868b; margin-top:2px;')}>Leads qualified</div>
-              </div>
-              <div style={st('flex:1; border:1px solid #ededf0; border-radius:11px; padding:12px; background:#fff;')}>
-                <div style={st('font-size:21px; font-weight:600; letter-spacing:-0.03em;')}>12m</div>
-                <div style={st('font-size:11px; color:#86868b; margin-top:2px;')}>Avg response</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      )}
-
-      {/* ================= LEAD DETAIL ================= */}
-      {v.isDetail && (
-      <div data-r="screen" style={st('flex:1; display:flex; min-width:0;')}>
-
-        {/* LEFT: profile / score / intent / timeline */}
-        <div data-r="detail-profile" style={st('width:344px; flex:none; background:#fbfbfd; border-right:1px solid #e9e9ec; display:flex; flex-direction:column; overflow-y:auto;')}>
-          <div style={st('padding:14px 18px; display:flex; align-items:center; gap:8px; border-bottom:1px solid #ededf0;')}>
-            <Box onClick={goDashboard} style={'display:flex; align-items:center; gap:5px; color:#86868b; font-size:12.5px; font-weight:500; cursor:pointer;'} hover={'color:#1d1d1f;'}>
-              <Icon html={ICONS.back} />
-              Inbox
-            </Box>
-          </div>
-
-          <div style={st('padding:22px 18px 16px; display:flex; flex-direction:column; align-items:center; text-align:center; border-bottom:1px solid #ededf0;')}>
-            <div style={st(`width:60px; height:60px; border-radius:50%; background:${v.sel.avatarBg}; color:${v.sel.avatarColor}; display:flex; align-items:center; justify-content:center; font-size:21px; font-weight:600; margin-bottom:12px;`)}>{v.sel.initials}</div>
-            <div style={st('font-size:18px; font-weight:600; letter-spacing:-0.02em;')}>{v.sel.name}</div>
-            <div style={st('font-size:12.5px; color:#86868b; margin-top:3px;')}>{v.sel.source} · {v.sel.location}</div>
-            <div style={st('display:flex; gap:8px; margin-top:14px;')}>
-              <div style={st('display:flex; align-items:center; gap:5px; background:#fff; border:1px solid #e6e6ea; padding:6px 11px; border-radius:8px; font-size:12px; font-weight:500; color:#48484a; cursor:pointer;')}>
-                <Icon html={ICONS.email} />Email
-              </div>
-              <div style={st('display:flex; align-items:center; gap:5px; background:#fff; border:1px solid #e6e6ea; padding:6px 11px; border-radius:8px; font-size:12px; font-weight:500; color:#48484a; cursor:pointer;')}>
-                <Icon html={ICONS.call} />Call
-              </div>
-            </div>
-          </div>
-
-          {/* score gauge */}
-          <div style={st('padding:18px; border-bottom:1px solid #ededf0; display:flex; align-items:center; gap:16px;')}>
-            <div style={st(`width:74px; height:74px; flex:none; border-radius:50%; background:${v.sel.gaugeGradient}; display:flex; align-items:center; justify-content:center;`)}>
-              <div style={st('width:58px; height:58px; border-radius:50%; background:#fbfbfd; display:flex; flex-direction:column; align-items:center; justify-content:center;')}>
-                <span style={st(`font-size:21px; font-weight:600; letter-spacing:-0.03em; color:${v.sel.statusColor};`)}>{v.sel.score}</span>
-                <span style={st('font-size:9px; color:#a1a1a6; font-weight:600; letter-spacing:0.05em;')}>SCORE</span>
-              </div>
-            </div>
-            <div>
-              <span style={st(`font-size:10.5px; font-weight:700; letter-spacing:0.04em; color:${v.sel.statusColor}; background:${v.sel.statusBg}; padding:4px 9px; border-radius:6px;`)}>{v.sel.statusLabel} LEAD</span>
-              <div style={st('font-size:12px; color:#6e6e73; line-height:1.45; margin-top:9px;')}>{v.sel.scoreReason}</div>
-            </div>
-          </div>
-
-          {/* qualification facts */}
-          <div style={st('padding:16px 18px; border-bottom:1px solid #ededf0;')}>
-            <div style={st('font-size:10.5px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:11px;')}>Qualification</div>
-            {(v.sel.facts || []).map((f, idx) => (
-              <div key={idx} style={st('display:flex; justify-content:space-between; align-items:center; padding:6px 0;')}>
-                <span style={st('font-size:12.5px; color:#86868b;')}>{f.label}</span>
-                <span style={st('font-size:12.5px; font-weight:600; color:#1d1d1f;')}>{f.value}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* AI intent summary */}
-          <div style={st('padding:16px 18px; border-bottom:1px solid #ededf0;')}>
-            <div style={st('display:flex; align-items:center; gap:7px; margin-bottom:10px;')}>
-              <span style={st('font-size:9.5px; font-weight:700; color:#007aff; background:rgba(0,122,255,0.09); padding:2px 6px; border-radius:5px;')}>ARIA</span>
-              <span style={st('font-size:10.5px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.05em;')}>Intent summary</span>
-            </div>
-            <div style={st('font-size:12.5px; line-height:1.55; color:#3a3a3c;')}>{v.sel.intentSummary}</div>
-          </div>
-
-          {/* timeline */}
-          <div style={st('padding:16px 18px 24px;')}>
-            <div style={st('font-size:10.5px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:14px;')}>Timeline</div>
-            {(v.sel.timeline || []).map((tl, idx) => (
-              <div key={idx} style={st('display:flex; gap:11px; padding-bottom:16px; position:relative;')}>
-                <div style={st('display:flex; flex-direction:column; align-items:center; flex:none;')}>
-                  <span style={st(`width:9px; height:9px; border-radius:50%; background:${tl.dot}; border:2px solid #fbfbfd; box-shadow:0 0 0 1px ${tl.dot}; margin-top:3px;`)}></span>
-                  <span style={st('flex:1; width:1px; background:#e6e6ea; margin-top:4px;')}></span>
-                </div>
-                <div style={st('min-width:0; padding-bottom:2px;')}>
-                  <div style={st('font-size:12.5px; font-weight:600; color:#1d1d1f;')}>{tl.title}</div>
-                  <div style={st('font-size:11.5px; color:#86868b; line-height:1.45; margin-top:2px;')}>{tl.detail}</div>
-                  <div style={st('font-size:11px; color:#b0b0b5; margin-top:4px;')}>{tl.time}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* CENTER: conversation */}
-        <div data-r="conversation" style={st('flex:1; min-width:0; display:flex; flex-direction:column; background:#ffffff;')}>
-          {/* conversation header */}
-          <div data-r="topbar" style={st('height:56px; flex:none; border-bottom:1px solid #ededf0; display:flex; align-items:center; padding:0 22px; gap:12px;')}>
-            <div style={st('display:flex; flex-direction:column;')}>
-              <span style={st('font-size:14.5px; font-weight:600; letter-spacing:-0.01em;')}>Conversation</span>
-              <span style={st('font-size:11px; color:#86868b;')}>WhatsApp · started 3 days ago</span>
-            </div>
-            <div style={st('flex:1;')}></div>
-            {/* AI mode toggle */}
-            <div style={st('display:flex; align-items:center; background:#f0f0f3; border-radius:9px; padding:3px;')}>
-              <div onClick={() => set({ aiOn: true })} style={st(v.aiTabStyle)}>
-                <span style={st('width:6px; height:6px; border-radius:50%; background:#34c759;')}></span> Aria handling
-              </div>
-              <div onClick={() => set({ aiOn: false })} style={st(v.humanTabStyle)}>You handle</div>
-            </div>
-            <div onClick={openHandoff} style={st('display:flex; align-items:center; gap:6px; background:#007aff; color:#fff; padding:8px 13px; border-radius:9px; font-size:12.5px; font-weight:600; cursor:pointer; box-shadow:0 1px 3px rgba(0,122,255,0.3);')}>
-              <Icon html={ICONS.arrow} />
-              Hand off to me
-            </div>
-          </div>
-
-          {/* messages */}
-          <div data-r="messages" style={st('flex:1; overflow-y:auto; padding:22px 26px; display:flex; flex-direction:column; gap:14px; background:#fcfcfd;')}>
-            {v.messages.map((m, idx) => (
-              <div key={idx} style={st(`display:flex; flex-direction:column; align-items:${m.align}; max-width:100%;`)}>
-                {m.showSender && (
-                  <div style={st('display:flex; align-items:center; gap:6px; margin-bottom:5px; padding:0 4px;')}>
-                    <span style={st(`font-size:10.5px; font-weight:700; color:${m.senderColor};`)}>{m.sender}</span>
-                    <span style={st('font-size:10.5px; color:#b0b0b5;')}>{m.time}</span>
-                  </div>
-                )}
-                <div style={st(`max-width:70%; background:${m.bubbleBg}; color:${m.bubbleColor}; border:${m.bubbleBorder}; padding:10px 14px; border-radius:${m.radius}; font-size:13px; line-height:1.5;`)}>{m.text}</div>
-                {m.reasoning && (
-                  <div style={st('max-width:70%; display:flex; gap:7px; margin-top:6px; padding:8px 11px; background:rgba(0,122,255,0.05); border-radius:9px;')}>
-                    <Icon html={ICONS.info} />
-                    <span style={st('font-size:11.5px; color:#5a6b85; line-height:1.45;')}>{m.reasoning}</span>
-                  </div>
-                )}
-              </div>
-            ))}
-            {v.aiOn && (
-              <div style={st('display:flex; align-items:center; gap:8px; padding:4px;')}>
-                <span style={st('font-size:10.5px; font-weight:700; color:#007aff;')}>Aria</span>
-                <div style={st('display:flex; gap:3px; align-items:center; background:#eef4ff; padding:8px 11px; border-radius:12px;')}>
-                  <span style={st('width:5px; height:5px; border-radius:50%; background:#007aff; animation:lumenDot 1.2s infinite;')}></span>
-                  <span style={st('width:5px; height:5px; border-radius:50%; background:#007aff; animation:lumenDot 1.2s infinite 0.2s;')}></span>
-                  <span style={st('width:5px; height:5px; border-radius:50%; background:#007aff; animation:lumenDot 1.2s infinite 0.4s;')}></span>
-                </div>
-                <span style={st('font-size:11px; color:#a1a1a6;')}>Aria is monitoring this thread</span>
-              </div>
-            )}
-          </div>
-
-          {/* composer */}
-          <div data-r="composer" style={st('flex:none; border-top:1px solid #ededf0; padding:14px 26px 18px; background:#fff;')}>
-            {v.aiOn && (
-              <div style={st('margin-bottom:11px;')}>
-                <div style={st('font-size:11px; color:#86868b; margin-bottom:8px; display:flex; align-items:center; gap:6px;')}>
-                  <span style={st('font-size:9.5px; font-weight:700; color:#007aff; background:rgba(0,122,255,0.09); padding:2px 6px; border-radius:5px;')}>ARIA</span>
-                  suggested replies — click to take over with one
-                </div>
-                <div style={st('display:flex; gap:8px; flex-wrap:wrap;')}>
-                  {v.suggestedReplies.map((sr, idx) => (
-                    <Box key={idx} onClick={sr.onClick} style={'font-size:12px; color:#1d4ed8; background:#eef4ff; border:1px solid #d8e6ff; padding:8px 12px; border-radius:9px; cursor:pointer; line-height:1.4; max-width:340px;'} hover={'background:#e2edff;'}>{sr.text}</Box>
-                  ))}
-                </div>
-              </div>
-            )}
-            <div style={st(`display:flex; align-items:flex-end; gap:10px; background:${v.composerBg}; border:1px solid ${v.composerBorder}; border-radius:13px; padding:9px 9px 9px 14px;`)}>
-              <input
-                value={v.draft}
-                onChange={e => set({ draft: e.target.value })}
-                onKeyDown={onKey}
-                placeholder={v.composerPlaceholder}
-                disabled={v.composerDisabled}
-                style={st('flex:1; border:none; outline:none; background:transparent; font-size:13px; color:#1d1d1f; padding:6px 0;')}
-              />
-              <div onClick={send} style={st(v.sendBtnStyle)}><Icon html={ICONS.send} /></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      )}
-
-      {/* ================= HANDOFF ================= */}
-      {v.isHandoff && (
-      <div style={st('flex:1; display:flex; flex-direction:column; min-width:0; background:#f5f5f7; overflow-y:auto;')}>
-        <div style={st('height:56px; flex:none; display:flex; align-items:center; padding:0 22px; gap:8px; background:#fbfbfd; border-bottom:1px solid #e9e9ec;')}>
-          <Box onClick={backToDetail} style={'display:flex; align-items:center; gap:5px; color:#86868b; font-size:12.5px; font-weight:500; cursor:pointer;'} hover={'color:#1d1d1f;'}>
-            <Icon html={ICONS.back} />
-            Conversation
-          </Box>
-        </div>
-
-        <div data-r="handoff-body" style={st('flex:1; display:flex; justify-content:center; padding:36px 24px;')}>
-          <div style={st('width:680px; max-width:100%;')}>
-            {/* header card */}
-            <div data-r="handoff-header" style={st('background:#fff; border:1px solid #ededf0; border-radius:18px; padding:26px 28px; box-shadow:0 1px 3px rgba(0,0,0,0.04); display:flex; align-items:center; gap:18px;')}>
-              <div style={st('width:48px; height:48px; flex:none; border-radius:13px; background:linear-gradient(135deg,#0a84ff,#0040dd); display:flex; align-items:center; justify-content:center; box-shadow:0 3px 10px rgba(0,122,255,0.32);')}>
-                <div style={st('width:18px; height:18px; border-radius:50%; border:3px solid #fff;')}></div>
-              </div>
-              <div style={st('flex:1;')}>
-                <div style={st('font-size:19px; font-weight:600; letter-spacing:-0.02em;')}>Aria is handing off {v.sel.name} to you</div>
-                <div style={st('font-size:13px; color:#6e6e73; margin-top:4px; line-height:1.5;')}>This lead just crossed the hot threshold. Here's everything you need before you step in.</div>
-              </div>
-              <div style={st('text-align:center; flex:none;')}>
-                <div style={st(`font-size:30px; font-weight:600; letter-spacing:-0.03em; color:${v.sel.statusColor};`)}>{v.sel.score}</div>
-                <div style={st('font-size:10px; color:#a1a1a6; font-weight:600; letter-spacing:0.05em;')}>LEAD SCORE</div>
-              </div>
-            </div>
-
-            {/* snapshot grid */}
-            <div data-r="handoff-snapshot" style={st('display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px;')}>
-              {(v.sel.facts || []).map((f, idx) => (
-                <div key={idx} style={st('background:#fff; border:1px solid #ededf0; border-radius:13px; padding:14px 16px;')}>
-                  <div style={st('font-size:11px; color:#a1a1a6; font-weight:500;')}>{f.label}</div>
-                  <div style={st('font-size:15px; font-weight:600; margin-top:4px; letter-spacing:-0.01em;')}>{f.value}</div>
-                </div>
-              ))}
-            </div>
-
-            {/* intent summary */}
-            <div style={st('background:#fff; border:1px solid #ededf0; border-radius:16px; padding:20px 22px; margin-top:14px;')}>
-              <div style={st('display:flex; align-items:center; gap:7px; margin-bottom:11px;')}>
-                <span style={st('font-size:9.5px; font-weight:700; color:#007aff; background:rgba(0,122,255,0.09); padding:2px 6px; border-radius:5px;')}>ARIA</span>
-                <span style={st('font-size:11px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.05em;')}>What I learned</span>
-              </div>
-              <div style={st('font-size:13.5px; line-height:1.6; color:#3a3a3c;')}>{v.sel.intentSummary}</div>
-            </div>
-
-            {/* talking points */}
-            <div style={st('background:#fff; border:1px solid #ededf0; border-radius:16px; padding:20px 22px; margin-top:14px;')}>
-              <div style={st('font-size:11px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:14px;')}>Suggested talking points</div>
-              {v.talkingPoints.map((tp, idx) => (
-                <div key={idx} style={st('display:flex; gap:11px; align-items:flex-start; padding:7px 0;')}>
-                  <Icon html={ICONS.check} />
-                  <span style={st('font-size:13px; line-height:1.5; color:#3a3a3c;')}>{tp}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* recap */}
-            <div style={st('background:#fff; border:1px solid #ededf0; border-radius:16px; padding:20px 22px; margin-top:14px;')}>
-              <div style={st('font-size:11px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:14px;')}>Last exchange</div>
-              {v.recap.map((r, idx) => (
-                <div key={idx} style={st(`display:flex; flex-direction:column; align-items:${r.align}; margin-bottom:10px;`)}>
-                  <span style={st(`font-size:10.5px; font-weight:700; color:${r.senderColor}; margin-bottom:3px;`)}>{r.sender}</span>
-                  <div style={st(`max-width:78%; background:${r.bubbleBg}; color:${r.bubbleColor}; border:${r.bubbleBorder}; padding:9px 13px; border-radius:13px; font-size:12.5px; line-height:1.5;`)}>{r.text}</div>
-                </div>
-              ))}
-            </div>
-
-            {/* CTAs */}
-            <div data-r="handoff-ctas" style={st('display:flex; gap:12px; margin:22px 0 12px;')}>
-              <Box onClick={acceptHandoff} style={'flex:1; text-align:center; background:#007aff; color:#fff; padding:14px; border-radius:13px; font-size:14px; font-weight:600; cursor:pointer; box-shadow:0 2px 8px rgba(0,122,255,0.32);'} hover={'background:#0066d6;'}>Accept &amp; take over conversation</Box>
-              <Box onClick={backToDetail} style={'text-align:center; background:#fff; border:1px solid #e0e0e4; color:#1d1d1f; padding:14px 20px; border-radius:13px; font-size:14px; font-weight:600; cursor:pointer;'} hover={'background:#f5f5f7;'}>Keep Aria on it</Box>
-            </div>
-          </div>
-        </div>
-      </div>
-      )}
-
-    </div>
-  );
-}
-
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-</script>
+  <script type="__bundler/template">
+"<!DOCTYPE html>\n<html><head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<script src=\"657ff9e4-5f8d-4bd2-b173-6c1a3c285292\"><\u002Fscript>\n\n<\u002Fhead>\n<body>\n<x-dc>\n<helmet>\n<style>\n  *, *::before, *::after { box-sizing: border-box; }\n  html, body { margin: 0; padding: 0; height: 100%; }\n  body {\n    font-family: -apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro Text\", \"Helvetica Neue\", Helvetica, Arial, sans-serif;\n    color: #1d1d1f;\n    background: #f5f5f7;\n    -webkit-font-smoothing: antialiased;\n    text-rendering: optimizeLegibility;\n    font-size: 13px;\n    letter-spacing: -0.01em;\n  }\n  ::-webkit-scrollbar { width: 8px; height: 8px; }\n  ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.14); border-radius: 8px; }\n  ::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.24); }\n  ::-webkit-scrollbar-track { background: transparent; }\n  input { font-family: inherit; }\n  @keyframes lumenFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }\n  @keyframes lumenDot { 0%, 60%, 100% { opacity: 0.25; } 30% { opacity: 1; } }\n  @keyframes lumenPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }\n<\u002Fstyle>\n<\u002Fhelmet>\n\n<div style=\"height:100vh; width:100vw; display:flex; overflow:hidden; background:#f5f5f7;\">\n\n  <!-- ICON NAV RAIL -->\n  <div style=\"width:60px; flex:none; background:#fbfbfd; border-right:1px solid #e9e9ec; display:flex; flex-direction:column; align-items:center; padding:14px 0; gap:4px;\">\n    <div style=\"width:30px; height:30px; border-radius:9px; background:#007aff; display:flex; align-items:center; justify-content:center; margin-bottom:14px; box-shadow:0 2px 6px rgba(0,122,255,0.35);\">\n      <div style=\"width:11px; height:11px; border-radius:50%; background:#fff;\"><\u002Fdiv>\n    <\u002Fdiv>\n    <div onclick=\"{{ goDashboard }}\" title=\"Inbox\" style=\"{{ navInboxStyle }}\">\n      <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 5h18v9h-5l-2 3h-4l-2-3H3z\"><\u002Fpath><\u002Fsvg>\n    <\u002Fdiv>\n    <div title=\"Pipeline\" style=\"width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#86868b; cursor:pointer;\">\n      <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><line x1=\"5\" y1=\"6\" x2=\"19\" y2=\"6\"><\u002Fline><line x1=\"5\" y1=\"12\" x2=\"14\" y2=\"12\"><\u002Fline><line x1=\"5\" y1=\"18\" x2=\"10\" y2=\"18\"><\u002Fline><\u002Fsvg>\n    <\u002Fdiv>\n    <div title=\"Automations\" style=\"width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#86868b; cursor:pointer;\">\n      <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"6\" cy=\"6\" r=\"2.4\"><\u002Fcircle><circle cx=\"18\" cy=\"18\" r=\"2.4\"><\u002Fcircle><path d=\"M8.4 6H15a3 3 0 0 1 3 3v6.6\"><\u002Fpath><\u002Fsvg>\n    <\u002Fdiv>\n    <div title=\"Analytics\" style=\"width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#86868b; cursor:pointer;\">\n      <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 19V5\"><\u002Fpath><path d=\"M4 19h16\"><\u002Fpath><rect x=\"7\" y=\"11\" width=\"3\" height=\"5\" rx=\"0.5\"><\u002Frect><rect x=\"13\" y=\"8\" width=\"3\" height=\"8\" rx=\"0.5\"><\u002Frect><\u002Fsvg>\n    <\u002Fdiv>\n    <div style=\"flex:1;\"><\u002Fdiv>\n    <div title=\"Settings\" style=\"width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#86868b; cursor:pointer;\">\n      <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"><\u002Fcircle><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2\"><\u002Fpath><\u002Fsvg>\n    <\u002Fdiv>\n    <div style=\"width:30px; height:30px; border-radius:50%; background:#1d1d1f; color:#fff; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; margin-top:8px;\">JA<\u002Fdiv>\n  <\u002Fdiv>\n\n  <!-- ================= DASHBOARD ================= -->\n  <sc-if value=\"{{ isDashboard }}\" hint-placeholder-val=\"{{ true }}\">\n  <div style=\"flex:1; display:flex; min-width:0;\">\n\n    <!-- SEGMENTS SIDEBAR -->\n    <div style=\"width:232px; flex:none; background:#fbfbfd; border-right:1px solid #e9e9ec; display:flex; flex-direction:column; padding:16px 12px;\">\n      <div style=\"display:flex; align-items:center; gap:8px; padding:0 8px 14px;\">\n        <span style=\"font-size:15px; font-weight:700; letter-spacing:-0.02em;\">Lumen<\u002Fspan>\n        <span style=\"font-size:9px; font-weight:700; color:#007aff; background:rgba(0,122,255,0.1); padding:2px 6px; border-radius:5px; letter-spacing:0.02em;\">AI<\u002Fspan>\n      <\u002Fdiv>\n      <div style=\"font-size:10.5px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.06em; padding:6px 8px;\">Views<\u002Fdiv>\n      <sc-for list=\"{{ segments }}\" as=\"seg\" hint-placeholder-count=\"5\">\n        <div onclick=\"{{ seg.onClick }}\" style=\"{{ seg.rowStyle }}\">\n          <span style=\"display:flex; align-items:center; gap:9px;\">\n            <span style=\"width:7px; height:7px; border-radius:50%; background:{{ seg.dot }};\"><\u002Fspan>\n            {{ seg.label }}\n          <\u002Fspan>\n          <span style=\"font-size:11px; color:#a1a1a6; font-variant-numeric:tabular-nums;\">{{ seg.count }}<\u002Fspan>\n        <\u002Fdiv>\n      <\u002Fsc-for>\n      <div style=\"height:1px; background:#e9e9ec; margin:14px 8px;\"><\u002Fdiv>\n      <div style=\"font-size:10.5px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.06em; padding:6px 8px;\">Sources<\u002Fdiv>\n      <sc-for list=\"{{ sources }}\" as=\"src\" hint-placeholder-count=\"4\">\n        <div style=\"display:flex; align-items:center; justify-content:space-between; padding:7px 8px; font-size:12.5px; color:#48484a; border-radius:7px; cursor:pointer;\" style-hover=\"background:#f0f0f3;\">\n          <span>{{ src.label }}<\u002Fspan>\n          <span style=\"font-size:11px; color:#a1a1a6; font-variant-numeric:tabular-nums;\">{{ src.count }}<\u002Fspan>\n        <\u002Fdiv>\n      <\u002Fsc-for>\n      <div style=\"flex:1;\"><\u002Fdiv>\n      <div style=\"display:flex; align-items:center; gap:8px; padding:9px 10px; background:#f0f0f3; border-radius:10px;\">\n        <span style=\"width:6px; height:6px; border-radius:50%; background:#34c759; animation:lumenPulse 2s ease infinite;\"><\u002Fspan>\n        <span style=\"font-size:11.5px; color:#48484a; font-weight:500;\">Aria is online<\u002Fspan>\n      <\u002Fdiv>\n    <\u002Fdiv>\n\n    <!-- MAIN LIST AREA -->\n    <div style=\"flex:1; min-width:0; display:flex; flex-direction:column; background:#ffffff;\">\n      <!-- top bar -->\n      <div style=\"height:56px; flex:none; border-bottom:1px solid #ededf0; display:flex; align-items:center; padding:0 22px; gap:16px;\">\n        <div style=\"display:flex; flex-direction:column;\">\n          <span style=\"font-size:16px; font-weight:600; letter-spacing:-0.02em;\">Lead Inbox<\u002Fspan>\n        <\u002Fdiv>\n        <div style=\"flex:1;\"><\u002Fdiv>\n        <div style=\"display:flex; align-items:center; gap:7px; background:#f5f5f7; border-radius:9px; padding:7px 11px; width:240px;\">\n          <svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#a1a1a6\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"7\"><\u002Fcircle><line x1=\"21\" y1=\"21\" x2=\"16.5\" y2=\"16.5\"><\u002Fline><\u002Fsvg>\n          <span style=\"font-size:12.5px; color:#a1a1a6;\">Search leads<\u002Fspan>\n          <span style=\"flex:1;\"><\u002Fspan>\n          <span style=\"font-size:11px; color:#c7c7cc; border:1px solid #e0e0e4; border-radius:4px; padding:1px 5px;\">⌘K<\u002Fspan>\n        <\u002Fdiv>\n        <div style=\"display:flex; align-items:center; gap:6px; background:#007aff; color:#fff; padding:8px 13px; border-radius:9px; font-size:12.5px; font-weight:600; cursor:pointer; box-shadow:0 1px 3px rgba(0,122,255,0.3);\">\n          <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"><\u002Fline><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"><\u002Fline><\u002Fsvg>\n          New lead\n        <\u002Fdiv>\n      <\u002Fdiv>\n\n      <!-- stat tiles -->\n      <div style=\"display:flex; gap:12px; padding:16px 22px 4px;\">\n        <sc-for list=\"{{ stats }}\" as=\"st\" hint-placeholder-count=\"4\">\n          <div style=\"flex:1; border:1px solid #ededf0; border-radius:12px; padding:13px 15px; display:flex; flex-direction:column; gap:6px; background:#fff;\">\n            <span style=\"font-size:11.5px; color:#86868b; font-weight:500; display:flex; align-items:center; gap:6px;\">\n              <span style=\"width:7px; height:7px; border-radius:50%; background:{{ st.dot }};\"><\u002Fspan>{{ st.label }}\n            <\u002Fspan>\n            <div style=\"display:flex; align-items:baseline; gap:7px;\">\n              <span style=\"font-size:24px; font-weight:600; letter-spacing:-0.03em; font-variant-numeric:tabular-nums;\">{{ st.value }}<\u002Fspan>\n              <span style=\"font-size:11.5px; font-weight:600; color:{{ st.deltaColor }};\">{{ st.delta }}<\u002Fspan>\n            <\u002Fdiv>\n          <\u002Fdiv>\n        <\u002Fsc-for>\n      <\u002Fdiv>\n\n      <!-- list header -->\n      <div style=\"display:flex; align-items:center; padding:14px 22px 8px; gap:14px; font-size:10.5px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.05em;\">\n        <span style=\"width:230px;\">Lead<\u002Fspan>\n        <span style=\"width:96px;\">Status<\u002Fspan>\n        <span style=\"width:120px;\">Score<\u002Fspan>\n        <span style=\"flex:1;\">Latest activity<\u002Fspan>\n        <span style=\"width:62px; text-align:right;\">When<\u002Fspan>\n      <\u002Fdiv>\n      <div style=\"height:1px; background:#ededf0; margin:0 22px;\"><\u002Fdiv>\n\n      <!-- rows -->\n      <div style=\"flex:1; overflow-y:auto; padding:4px 12px 16px;\">\n        <sc-for list=\"{{ visibleLeads }}\" as=\"ld\" hint-placeholder-count=\"9\">\n          <div onclick=\"{{ ld.onClick }}\" style=\"display:flex; align-items:center; gap:14px; padding:11px 10px; border-radius:10px; cursor:pointer; border-bottom:1px solid #f4f4f6;\" style-hover=\"background:#f7f9fc;\">\n            <!-- lead -->\n            <div style=\"width:230px; display:flex; align-items:center; gap:11px; min-width:0;\">\n              <div style=\"width:34px; height:34px; flex:none; border-radius:50%; background:{{ ld.avatarBg }}; color:{{ ld.avatarColor }}; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600;\">{{ ld.initials }}<\u002Fdiv>\n              <div style=\"min-width:0;\">\n                <div style=\"font-size:13.5px; font-weight:600; letter-spacing:-0.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;\">{{ ld.name }}<\u002Fdiv>\n                <div style=\"font-size:11.5px; color:#a1a1a6; display:flex; align-items:center; gap:5px; white-space:nowrap;\">{{ ld.source }} · {{ ld.location }}<\u002Fdiv>\n              <\u002Fdiv>\n            <\u002Fdiv>\n            <!-- status -->\n            <div style=\"width:96px;\">\n              <span style=\"font-size:10.5px; font-weight:700; letter-spacing:0.04em; color:{{ ld.statusColor }}; background:{{ ld.statusBg }}; padding:4px 9px; border-radius:6px;\">{{ ld.statusLabel }}<\u002Fspan>\n            <\u002Fdiv>\n            <!-- score -->\n            <div style=\"width:120px; display:flex; align-items:center; gap:9px;\">\n              <div style=\"flex:1; height:5px; background:#eeeef1; border-radius:3px; overflow:hidden;\">\n                <div style=\"height:100%; width:{{ ld.scorePct }}; background:{{ ld.statusColor }}; border-radius:3px;\"><\u002Fdiv>\n              <\u002Fdiv>\n              <span style=\"font-size:12px; font-weight:600; color:#48484a; font-variant-numeric:tabular-nums; width:20px;\">{{ ld.score }}<\u002Fspan>\n            <\u002Fdiv>\n            <!-- activity -->\n            <div style=\"flex:1; min-width:0; display:flex; align-items:center; gap:8px;\">\n              <sc-if value=\"{{ ld.byAria }}\" hint-placeholder-val=\"{{ true }}\">\n                <span style=\"font-size:9.5px; font-weight:700; color:#007aff; background:rgba(0,122,255,0.09); padding:2px 6px; border-radius:5px; flex:none;\">ARIA<\u002Fspan>\n              <\u002Fsc-if>\n              <span style=\"font-size:12.5px; color:#6e6e73; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;\">{{ ld.snippet }}<\u002Fspan>\n            <\u002Fdiv>\n            <!-- when -->\n            <div style=\"width:62px; text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:3px;\">\n              <span style=\"font-size:11.5px; color:#a1a1a6; font-variant-numeric:tabular-nums;\">{{ ld.time }}<\u002Fspan>\n              <sc-if value=\"{{ ld.needsReply }}\" hint-placeholder-val=\"{{ true }}\">\n                <span style=\"width:6px; height:6px; border-radius:50%; background:#007aff;\"><\u002Fspan>\n              <\u002Fsc-if>\n            <\u002Fdiv>\n          <\u002Fdiv>\n        <\u002Fsc-for>\n      <\u002Fdiv>\n    <\u002Fdiv>\n\n    <!-- AI INSIGHTS PANEL -->\n    <div style=\"width:328px; flex:none; background:#fbfbfd; border-left:1px solid #e9e9ec; display:flex; flex-direction:column; overflow-y:auto;\">\n      <div style=\"padding:18px 18px 14px; border-bottom:1px solid #ededf0;\">\n        <div style=\"display:flex; align-items:center; gap:10px;\">\n          <div style=\"width:32px; height:32px; border-radius:10px; background:linear-gradient(135deg,#0a84ff,#0040dd); display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,122,255,0.3);\">\n            <div style=\"width:12px; height:12px; border-radius:50%; border:2.5px solid #fff;\"><\u002Fdiv>\n          <\u002Fdiv>\n          <div>\n            <div style=\"font-size:13.5px; font-weight:700; letter-spacing:-0.01em;\">Aria<\u002Fdiv>\n            <div style=\"font-size:11px; color:#86868b;\">Your AI lead assistant<\u002Fdiv>\n          <\u002Fdiv>\n        <\u002Fdiv>\n      <\u002Fdiv>\n\n      <div style=\"padding:16px 18px;\">\n        <div style=\"font-size:10.5px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:9px;\">Morning briefing<\u002Fdiv>\n        <div style=\"font-size:13px; line-height:1.55; color:#3a3a3c;\">{{ briefing }}<\u002Fdiv>\n      <\u002Fdiv>\n\n      <div style=\"padding:0 18px 16px;\">\n        <div style=\"font-size:10.5px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px;\">Needs your attention<\u002Fdiv>\n        <sc-for list=\"{{ suggestions }}\" as=\"sg\" hint-placeholder-count=\"3\">\n          <div onclick=\"{{ sg.onClick }}\" style=\"display:flex; gap:11px; padding:12px; border:1px solid #ededf0; border-radius:12px; margin-bottom:9px; cursor:pointer; background:#fff;\" style-hover=\"border-color:#d2d2d7; background:#fafafd;\">\n            <div style=\"width:6px; flex:none; border-radius:3px; background:{{ sg.accent }};\"><\u002Fdiv>\n            <div style=\"min-width:0;\">\n              <div style=\"font-size:12.5px; font-weight:600; margin-bottom:3px;\">{{ sg.title }}<\u002Fdiv>\n              <div style=\"font-size:11.5px; color:#86868b; line-height:1.45;\">{{ sg.body }}<\u002Fdiv>\n            <\u002Fdiv>\n          <\u002Fdiv>\n        <\u002Fsc-for>\n      <\u002Fdiv>\n\n      <div style=\"padding:0 18px 22px;\">\n        <div style=\"font-size:10.5px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px;\">Today, handled by Aria<\u002Fdiv>\n        <div style=\"display:flex; gap:10px;\">\n          <div style=\"flex:1; border:1px solid #ededf0; border-radius:11px; padding:12px; background:#fff;\">\n            <div style=\"font-size:21px; font-weight:600; letter-spacing:-0.03em;\">47<\u002Fdiv>\n            <div style=\"font-size:11px; color:#86868b; margin-top:2px;\">Leads qualified<\u002Fdiv>\n          <\u002Fdiv>\n          <div style=\"flex:1; border:1px solid #ededf0; border-radius:11px; padding:12px; background:#fff;\">\n            <div style=\"font-size:21px; font-weight:600; letter-spacing:-0.03em;\">12m<\u002Fdiv>\n            <div style=\"font-size:11px; color:#86868b; margin-top:2px;\">Avg response<\u002Fdiv>\n          <\u002Fdiv>\n        <\u002Fdiv>\n      <\u002Fdiv>\n    <\u002Fdiv>\n  <\u002Fdiv>\n  <\u002Fsc-if>\n\n  <!-- ================= LEAD DETAIL ================= -->\n  <sc-if value=\"{{ isDetail }}\" hint-placeholder-val=\"{{ true }}\">\n  <div style=\"flex:1; display:flex; min-width:0;\">\n\n    <!-- LEFT: profile / score / intent / timeline -->\n    <div style=\"width:344px; flex:none; background:#fbfbfd; border-right:1px solid #e9e9ec; display:flex; flex-direction:column; overflow-y:auto;\">\n      <div style=\"padding:14px 18px; display:flex; align-items:center; gap:8px; border-bottom:1px solid #ededf0;\">\n        <div onclick=\"{{ goDashboard }}\" style=\"display:flex; align-items:center; gap:5px; color:#86868b; font-size:12.5px; font-weight:500; cursor:pointer;\" style-hover=\"color:#1d1d1f;\">\n          <svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 18l-6-6 6-6\"><\u002Fpath><\u002Fsvg>\n          Inbox\n        <\u002Fdiv>\n      <\u002Fdiv>\n\n      <div style=\"padding:22px 18px 16px; display:flex; flex-direction:column; align-items:center; text-align:center; border-bottom:1px solid #ededf0;\">\n        <div style=\"width:60px; height:60px; border-radius:50%; background:{{ sel.avatarBg }}; color:{{ sel.avatarColor }}; display:flex; align-items:center; justify-content:center; font-size:21px; font-weight:600; margin-bottom:12px;\">{{ sel.initials }}<\u002Fdiv>\n        <div style=\"font-size:18px; font-weight:600; letter-spacing:-0.02em;\">{{ sel.name }}<\u002Fdiv>\n        <div style=\"font-size:12.5px; color:#86868b; margin-top:3px;\">{{ sel.source }} · {{ sel.location }}<\u002Fdiv>\n        <div style=\"display:flex; gap:8px; margin-top:14px;\">\n          <div style=\"display:flex; align-items:center; gap:5px; background:#fff; border:1px solid #e6e6ea; padding:6px 11px; border-radius:8px; font-size:12px; font-weight:500; color:#48484a; cursor:pointer;\">\n            <svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 5l9 7 9-7\"><\u002Fpath><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"><\u002Frect><\u002Fsvg>Email\n          <\u002Fdiv>\n          <div style=\"display:flex; align-items:center; gap:5px; background:#fff; border:1px solid #e6e6ea; padding:6px 11px; border-radius:8px; font-size:12px; font-weight:500; color:#48484a; cursor:pointer;\">\n            <svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L20 13l1 4v0a2 2 0 0 1-2 2A16 16 0 0 1 4 6a2 2 0 0 1 1-2z\"><\u002Fpath><\u002Fsvg>Call\n          <\u002Fdiv>\n        <\u002Fdiv>\n      <\u002Fdiv>\n\n      <!-- score gauge -->\n      <div style=\"padding:18px; border-bottom:1px solid #ededf0; display:flex; align-items:center; gap:16px;\">\n        <div style=\"width:74px; height:74px; flex:none; border-radius:50%; background:{{ sel.gaugeGradient }}; display:flex; align-items:center; justify-content:center;\">\n          <div style=\"width:58px; height:58px; border-radius:50%; background:#fbfbfd; display:flex; flex-direction:column; align-items:center; justify-content:center;\">\n            <span style=\"font-size:21px; font-weight:600; letter-spacing:-0.03em; color:{{ sel.statusColor }};\">{{ sel.score }}<\u002Fspan>\n            <span style=\"font-size:9px; color:#a1a1a6; font-weight:600; letter-spacing:0.05em;\">SCORE<\u002Fspan>\n          <\u002Fdiv>\n        <\u002Fdiv>\n        <div>\n          <span style=\"font-size:10.5px; font-weight:700; letter-spacing:0.04em; color:{{ sel.statusColor }}; background:{{ sel.statusBg }}; padding:4px 9px; border-radius:6px;\">{{ sel.statusLabel }} LEAD<\u002Fspan>\n          <div style=\"font-size:12px; color:#6e6e73; line-height:1.45; margin-top:9px;\">{{ sel.scoreReason }}<\u002Fdiv>\n        <\u002Fdiv>\n      <\u002Fdiv>\n\n      <!-- qualification facts -->\n      <div style=\"padding:16px 18px; border-bottom:1px solid #ededf0;\">\n        <div style=\"font-size:10.5px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:11px;\">Qualification<\u002Fdiv>\n        <sc-for list=\"{{ sel.facts }}\" as=\"f\" hint-placeholder-count=\"4\">\n          <div style=\"display:flex; justify-content:space-between; align-items:center; padding:6px 0;\">\n            <span style=\"font-size:12.5px; color:#86868b;\">{{ f.label }}<\u002Fspan>\n            <span style=\"font-size:12.5px; font-weight:600; color:#1d1d1f;\">{{ f.value }}<\u002Fspan>\n          <\u002Fdiv>\n        <\u002Fsc-for>\n      <\u002Fdiv>\n\n      <!-- AI intent summary -->\n      <div style=\"padding:16px 18px; border-bottom:1px solid #ededf0;\">\n        <div style=\"display:flex; align-items:center; gap:7px; margin-bottom:10px;\">\n          <span style=\"font-size:9.5px; font-weight:700; color:#007aff; background:rgba(0,122,255,0.09); padding:2px 6px; border-radius:5px;\">ARIA<\u002Fspan>\n          <span style=\"font-size:10.5px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.05em;\">Intent summary<\u002Fspan>\n        <\u002Fdiv>\n        <div style=\"font-size:12.5px; line-height:1.55; color:#3a3a3c;\">{{ sel.intentSummary }}<\u002Fdiv>\n      <\u002Fdiv>\n\n      <!-- timeline -->\n      <div style=\"padding:16px 18px 24px;\">\n        <div style=\"font-size:10.5px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:14px;\">Timeline<\u002Fdiv>\n        <sc-for list=\"{{ sel.timeline }}\" as=\"tl\" hint-placeholder-count=\"4\">\n          <div style=\"display:flex; gap:11px; padding-bottom:16px; position:relative;\">\n            <div style=\"display:flex; flex-direction:column; align-items:center; flex:none;\">\n              <span style=\"width:9px; height:9px; border-radius:50%; background:{{ tl.dot }}; border:2px solid #fbfbfd; box-shadow:0 0 0 1px {{ tl.dot }}; margin-top:3px;\"><\u002Fspan>\n              <span style=\"flex:1; width:1px; background:#e6e6ea; margin-top:4px;\"><\u002Fspan>\n            <\u002Fdiv>\n            <div style=\"min-width:0; padding-bottom:2px;\">\n              <div style=\"font-size:12.5px; font-weight:600; color:#1d1d1f;\">{{ tl.title }}<\u002Fdiv>\n              <div style=\"font-size:11.5px; color:#86868b; line-height:1.45; margin-top:2px;\">{{ tl.detail }}<\u002Fdiv>\n              <div style=\"font-size:11px; color:#b0b0b5; margin-top:4px;\">{{ tl.time }}<\u002Fdiv>\n            <\u002Fdiv>\n          <\u002Fdiv>\n        <\u002Fsc-for>\n      <\u002Fdiv>\n    <\u002Fdiv>\n\n    <!-- CENTER: conversation -->\n    <div style=\"flex:1; min-width:0; display:flex; flex-direction:column; background:#ffffff;\">\n      <!-- conversation header -->\n      <div style=\"height:56px; flex:none; border-bottom:1px solid #ededf0; display:flex; align-items:center; padding:0 22px; gap:12px;\">\n        <div style=\"display:flex; flex-direction:column;\">\n          <span style=\"font-size:14.5px; font-weight:600; letter-spacing:-0.01em;\">Conversation<\u002Fspan>\n          <span style=\"font-size:11px; color:#86868b;\">WhatsApp · started 3 days ago<\u002Fspan>\n        <\u002Fdiv>\n        <div style=\"flex:1;\"><\u002Fdiv>\n        <!-- AI mode toggle -->\n        <div style=\"display:flex; align-items:center; background:#f0f0f3; border-radius:9px; padding:3px;\">\n          <div onclick=\"{{ setAiOn }}\" style=\"{{ aiTabStyle }}\">\n            <span style=\"width:6px; height:6px; border-radius:50%; background:#34c759;\"><\u002Fspan> Aria handling\n          <\u002Fdiv>\n          <div onclick=\"{{ setAiOff }}\" style=\"{{ humanTabStyle }}\">You handle<\u002Fdiv>\n        <\u002Fdiv>\n        <div onclick=\"{{ openHandoff }}\" style=\"display:flex; align-items:center; gap:6px; background:#007aff; color:#fff; padding:8px 13px; border-radius:9px; font-size:12.5px; font-weight:600; cursor:pointer; box-shadow:0 1px 3px rgba(0,122,255,0.3);\">\n          <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"><\u002Fpath><path d=\"M13 6l6 6-6 6\"><\u002Fpath><\u002Fsvg>\n          Hand off to me\n        <\u002Fdiv>\n      <\u002Fdiv>\n\n      <!-- messages -->\n      <div style=\"flex:1; overflow-y:auto; padding:22px 26px; display:flex; flex-direction:column; gap:14px; background:#fcfcfd;\">\n        <sc-for list=\"{{ messages }}\" as=\"m\" hint-placeholder-count=\"6\">\n          <div style=\"display:flex; flex-direction:column; align-items:{{ m.align }}; max-width:100%;\">\n            <sc-if value=\"{{ m.showSender }}\" hint-placeholder-val=\"{{ true }}\">\n              <div style=\"display:flex; align-items:center; gap:6px; margin-bottom:5px; padding:0 4px;\">\n                <span style=\"font-size:10.5px; font-weight:700; color:{{ m.senderColor }};\">{{ m.sender }}<\u002Fspan>\n                <span style=\"font-size:10.5px; color:#b0b0b5;\">{{ m.time }}<\u002Fspan>\n              <\u002Fdiv>\n            <\u002Fsc-if>\n            <div style=\"max-width:70%; background:{{ m.bubbleBg }}; color:{{ m.bubbleColor }}; border:{{ m.bubbleBorder }}; padding:10px 14px; border-radius:{{ m.radius }}; font-size:13px; line-height:1.5;\">{{ m.text }}<\u002Fdiv>\n            <sc-if value=\"{{ m.reasoning }}\" hint-placeholder-val=\"reason\">\n              <div style=\"max-width:70%; display:flex; gap:7px; margin-top:6px; padding:8px 11px; background:rgba(0,122,255,0.05); border-radius:9px;\">\n                <svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#007aff\" stroke-width=\"2\" stroke-linecap=\"round\" style=\"flex:none; margin-top:1px;\"><circle cx=\"12\" cy=\"12\" r=\"9\"><\u002Fcircle><path d=\"M12 8v5M12 16h.01\"><\u002Fpath><\u002Fsvg>\n                <span style=\"font-size:11.5px; color:#5a6b85; line-height:1.45;\">{{ m.reasoning }}<\u002Fspan>\n              <\u002Fdiv>\n            <\u002Fsc-if>\n          <\u002Fdiv>\n        <\u002Fsc-for>\n        <sc-if value=\"{{ aiOn }}\" hint-placeholder-val=\"{{ true }}\">\n          <div style=\"display:flex; align-items:center; gap:8px; padding:4px;\">\n            <span style=\"font-size:10.5px; font-weight:700; color:#007aff;\">Aria<\u002Fspan>\n            <div style=\"display:flex; gap:3px; align-items:center; background:#eef4ff; padding:8px 11px; border-radius:12px;\">\n              <span style=\"width:5px; height:5px; border-radius:50%; background:#007aff; animation:lumenDot 1.2s infinite;\"><\u002Fspan>\n              <span style=\"width:5px; height:5px; border-radius:50%; background:#007aff; animation:lumenDot 1.2s infinite 0.2s;\"><\u002Fspan>\n              <span style=\"width:5px; height:5px; border-radius:50%; background:#007aff; animation:lumenDot 1.2s infinite 0.4s;\"><\u002Fspan>\n            <\u002Fdiv>\n            <span style=\"font-size:11px; color:#a1a1a6;\">Aria is monitoring this thread<\u002Fspan>\n          <\u002Fdiv>\n        <\u002Fsc-if>\n      <\u002Fdiv>\n\n      <!-- composer -->\n      <div style=\"flex:none; border-top:1px solid #ededf0; padding:14px 26px 18px; background:#fff;\">\n        <sc-if value=\"{{ aiOn }}\" hint-placeholder-val=\"{{ true }}\">\n          <div style=\"margin-bottom:11px;\">\n            <div style=\"font-size:11px; color:#86868b; margin-bottom:8px; display:flex; align-items:center; gap:6px;\">\n              <span style=\"font-size:9.5px; font-weight:700; color:#007aff; background:rgba(0,122,255,0.09); padding:2px 6px; border-radius:5px;\">ARIA<\u002Fspan>\n              suggested replies — click to take over with one\n            <\u002Fdiv>\n            <div style=\"display:flex; gap:8px; flex-wrap:wrap;\">\n              <sc-for list=\"{{ suggestedReplies }}\" as=\"sr\" hint-placeholder-count=\"2\">\n                <div onclick=\"{{ sr.onClick }}\" style=\"font-size:12px; color:#1d4ed8; background:#eef4ff; border:1px solid #d8e6ff; padding:8px 12px; border-radius:9px; cursor:pointer; line-height:1.4; max-width:340px;\" style-hover=\"background:#e2edff;\">{{ sr.text }}<\u002Fdiv>\n              <\u002Fsc-for>\n            <\u002Fdiv>\n          <\u002Fdiv>\n        <\u002Fsc-if>\n        <div style=\"display:flex; align-items:flex-end; gap:10px; background:{{ composerBg }}; border:1px solid {{ composerBorder }}; border-radius:13px; padding:9px 9px 9px 14px;\">\n          <input value=\"{{ draft }}\" oninput=\"{{ onDraft }}\" onkeydown=\"{{ onKey }}\" placeholder=\"{{ composerPlaceholder }}\" disabled=\"{{ composerDisabled }}\" style=\"flex:1; border:none; outline:none; background:transparent; font-size:13px; color:#1d1d1f; padding:6px 0;\">\n          <div onclick=\"{{ send }}\" style=\"{{ sendBtnStyle }}\">\n            <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"><\u002Fpath><path d=\"M13 6l6 6-6 6\"><\u002Fpath><\u002Fsvg>\n          <\u002Fdiv>\n        <\u002Fdiv>\n      <\u002Fdiv>\n    <\u002Fdiv>\n  <\u002Fdiv>\n  <\u002Fsc-if>\n\n  <!-- ================= HANDOFF ================= -->\n  <sc-if value=\"{{ isHandoff }}\" hint-placeholder-val=\"{{ true }}\">\n  <div style=\"flex:1; display:flex; flex-direction:column; min-width:0; background:#f5f5f7; overflow-y:auto;\">\n    <div style=\"height:56px; flex:none; display:flex; align-items:center; padding:0 22px; gap:8px; background:#fbfbfd; border-bottom:1px solid #e9e9ec;\">\n      <div onclick=\"{{ backToDetail }}\" style=\"display:flex; align-items:center; gap:5px; color:#86868b; font-size:12.5px; font-weight:500; cursor:pointer;\" style-hover=\"color:#1d1d1f;\">\n        <svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 18l-6-6 6-6\"><\u002Fpath><\u002Fsvg>\n        Conversation\n      <\u002Fdiv>\n    <\u002Fdiv>\n\n    <div style=\"flex:1; display:flex; justify-content:center; padding:36px 24px;\">\n      <div style=\"width:680px; max-width:100%;\">\n        <!-- header card -->\n        <div style=\"background:#fff; border:1px solid #ededf0; border-radius:18px; padding:26px 28px; box-shadow:0 1px 3px rgba(0,0,0,0.04); display:flex; align-items:center; gap:18px;\">\n          <div style=\"width:48px; height:48px; flex:none; border-radius:13px; background:linear-gradient(135deg,#0a84ff,#0040dd); display:flex; align-items:center; justify-content:center; box-shadow:0 3px 10px rgba(0,122,255,0.32);\">\n            <div style=\"width:18px; height:18px; border-radius:50%; border:3px solid #fff;\"><\u002Fdiv>\n          <\u002Fdiv>\n          <div style=\"flex:1;\">\n            <div style=\"font-size:19px; font-weight:600; letter-spacing:-0.02em;\">Aria is handing off {{ sel.name }} to you<\u002Fdiv>\n            <div style=\"font-size:13px; color:#6e6e73; margin-top:4px; line-height:1.5;\">This lead just crossed the hot threshold. Here's everything you need before you step in.<\u002Fdiv>\n          <\u002Fdiv>\n          <div style=\"text-align:center; flex:none;\">\n            <div style=\"font-size:30px; font-weight:600; letter-spacing:-0.03em; color:{{ sel.statusColor }};\">{{ sel.score }}<\u002Fdiv>\n            <div style=\"font-size:10px; color:#a1a1a6; font-weight:600; letter-spacing:0.05em;\">LEAD SCORE<\u002Fdiv>\n          <\u002Fdiv>\n        <\u002Fdiv>\n\n        <!-- snapshot grid -->\n        <div style=\"display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px;\">\n          <sc-for list=\"{{ sel.facts }}\" as=\"f\" hint-placeholder-count=\"4\">\n            <div style=\"background:#fff; border:1px solid #ededf0; border-radius:13px; padding:14px 16px;\">\n              <div style=\"font-size:11px; color:#a1a1a6; font-weight:500;\">{{ f.label }}<\u002Fdiv>\n              <div style=\"font-size:15px; font-weight:600; margin-top:4px; letter-spacing:-0.01em;\">{{ f.value }}<\u002Fdiv>\n            <\u002Fdiv>\n          <\u002Fsc-for>\n        <\u002Fdiv>\n\n        <!-- intent summary -->\n        <div style=\"background:#fff; border:1px solid #ededf0; border-radius:16px; padding:20px 22px; margin-top:14px;\">\n          <div style=\"display:flex; align-items:center; gap:7px; margin-bottom:11px;\">\n            <span style=\"font-size:9.5px; font-weight:700; color:#007aff; background:rgba(0,122,255,0.09); padding:2px 6px; border-radius:5px;\">ARIA<\u002Fspan>\n            <span style=\"font-size:11px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.05em;\">What I learned<\u002Fspan>\n          <\u002Fdiv>\n          <div style=\"font-size:13.5px; line-height:1.6; color:#3a3a3c;\">{{ sel.intentSummary }}<\u002Fdiv>\n        <\u002Fdiv>\n\n        <!-- talking points -->\n        <div style=\"background:#fff; border:1px solid #ededf0; border-radius:16px; padding:20px 22px; margin-top:14px;\">\n          <div style=\"font-size:11px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:14px;\">Suggested talking points<\u002Fdiv>\n          <sc-for list=\"{{ talkingPoints }}\" as=\"tp\" hint-placeholder-count=\"3\">\n            <div style=\"display:flex; gap:11px; align-items:flex-start; padding:7px 0;\">\n              <svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#34c759\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex:none; margin-top:1px;\"><path d=\"M20 6L9 17l-5-5\"><\u002Fpath><\u002Fsvg>\n              <span style=\"font-size:13px; line-height:1.5; color:#3a3a3c;\">{{ tp }}<\u002Fspan>\n            <\u002Fdiv>\n          <\u002Fsc-for>\n        <\u002Fdiv>\n\n        <!-- recap -->\n        <div style=\"background:#fff; border:1px solid #ededf0; border-radius:16px; padding:20px 22px; margin-top:14px;\">\n          <div style=\"font-size:11px; font-weight:600; color:#a1a1a6; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:14px;\">Last exchange<\u002Fdiv>\n          <sc-for list=\"{{ recap }}\" as=\"r\" hint-placeholder-count=\"3\">\n            <div style=\"display:flex; flex-direction:column; align-items:{{ r.align }}; margin-bottom:10px;\">\n              <span style=\"font-size:10.5px; font-weight:700; color:{{ r.senderColor }}; margin-bottom:3px;\">{{ r.sender }}<\u002Fspan>\n              <div style=\"max-width:78%; background:{{ r.bubbleBg }}; color:{{ r.bubbleColor }}; border:{{ r.bubbleBorder }}; padding:9px 13px; border-radius:13px; font-size:12.5px; line-height:1.5;\">{{ r.text }}<\u002Fdiv>\n            <\u002Fdiv>\n          <\u002Fsc-for>\n        <\u002Fdiv>\n\n        <!-- CTAs -->\n        <div style=\"display:flex; gap:12px; margin:22px 0 12px;\">\n          <div onclick=\"{{ acceptHandoff }}\" style=\"flex:1; text-align:center; background:#007aff; color:#fff; padding:14px; border-radius:13px; font-size:14px; font-weight:600; cursor:pointer; box-shadow:0 2px 8px rgba(0,122,255,0.32);\" style-hover=\"background:#0066d6;\">Accept &amp; take over conversation<\u002Fdiv>\n          <div onclick=\"{{ backToDetail }}\" style=\"text-align:center; background:#fff; border:1px solid #e0e0e4; color:#1d1d1f; padding:14px 20px; border-radius:13px; font-size:14px; font-weight:600; cursor:pointer;\" style-hover=\"background:#f5f5f7;\">Keep Aria on it<\u002Fdiv>\n        <\u002Fdiv>\n      <\u002Fdiv>\n    <\u002Fdiv>\n  <\u002Fdiv>\n  <\u002Fsc-if>\n\n<\u002Fdiv>\n<\u002Fx-dc>\n<script type=\"text/x-dc\" data-dc-script=\"\" data-props=\"{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;100%&quot;}}\">\nclass Component extends DCLogic {\n  state = {\n    screen: 'dashboard',\n    selectedId: 'l1',\n    filter: 'all',\n    aiOn: true,\n    draft: '',\n    threads: null\n  };\n\n  leadsData() {\n    return [\n      { id:'l1', name:'Marcus Chen', source:'WhatsApp', location:'Austin, TX', status:'hot', score:92, byAria:true, needsReply:true, time:'2m', snippet:'Can we tour the Mueller listing this Saturday?',\n        facts:[{label:'Budget',value:'$1.2M – $1.5M'},{label:'Timeline',value:'Within 30 days'},{label:'Pre-approved',value:'Yes · $1.4M'},{label:'Looking for',value:'4bd single-family'}],\n        scoreReason:'Pre-approved, tight timeline, and actively requesting tours.',\n        intentSummary:'Marcus is a high-intent buyer relocating for a new role at month-end. He is pre-approved at $1.4M, has toured two comps online, and explicitly asked to see the Mueller property this weekend. He responds within minutes and has no agent yet — move fast.',\n        timeline:[\n          {dot:'#34c759',title:'Requested a Saturday tour',detail:'Asked Aria about the Mueller 4bd listing',time:'2 minutes ago'},\n          {dot:'#007aff',title:'Aria qualified budget & timeline',detail:'Confirmed $1.4M pre-approval and 30-day move',time:'Today, 8:14 AM'},\n          {dot:'#007aff',title:'Aria sent 3 matching listings',detail:'Mueller, Tarrytown, and Zilker matches',time:'Yesterday, 6:40 PM'},\n          {dot:'#8e8e93',title:'Lead captured',detail:'Inbound via WhatsApp from Zillow ad',time:'3 days ago'}\n        ],\n        thread:[\n          {from:'aria',text:'Hi Marcus! I\\u2019m Aria from Hill Country Realty. I saw you were looking at homes in central Austin \\u2014 happy to help you find the right fit. What\\u2019s your ideal budget range?',time:'Mon 6:32 PM'},\n          {from:'lead',text:'Hey! Looking somewhere around 1.2 to 1.5M. Relocating for work next month so kind of on a clock.',time:'Mon 6:38 PM'},\n          {from:'aria',text:'Perfect, that opens up some great options in Mueller and Tarrytown. Are you pre-approved yet, and how many bedrooms do you need?',time:'Mon 6:39 PM',reasoning:'Confirming financing + must-haves to score qualification. Budget + timeline already strong signals.'},\n          {from:'lead',text:'Pre-approved up to 1.4M. Need 4 bedrooms, ideally a yard for the dog.',time:'Mon 6:45 PM'},\n          {from:'aria',text:'Got it \\u2014 I\\u2019ll send three 4-bedroom homes with yards in your range right now. The Mueller one is brand new to market and checks every box.',time:'Mon 6:47 PM'},\n          {from:'lead',text:'Can we tour the Mueller listing this Saturday?',time:'2m ago'}\n        ],\n        suggested:[\n          'Absolutely \\u2014 Saturday works! I have 10:30 AM or 2:00 PM open at the Mueller home. Which suits you better?',\n          'Yes! Before I lock in Saturday, would you like to see the Tarrytown home in the same trip? It\\u2019s 8 minutes away.'\n        ],\n        talkingPoints:[\n          'Confirm the Saturday tour time immediately \\u2014 he\\u2019s ready and competing listings move fast in Mueller.',\n          'He\\u2019s pre-approved at $1.4M, so the Mueller listing at $1.39M is right at the ceiling \\u2014 anchor on value, not price.',\n          'Relocating for work in 30 days \\u2014 emphasize quick-close logistics and remote document signing.',\n          'Has a dog \\u2014 the fenced yard is a strong emotional hook worth leading with on the tour.'\n        ]\n      },\n      { id:'l2', name:'Priya Raman', source:'Website Form', location:'Seattle, WA', status:'hot', score:88, byAria:true, needsReply:true, time:'18m', snippet:'Aria scheduled a callback for 4 PM today' },\n      { id:'l3', name:'Elena Vasquez', source:'Zillow', location:'Miami, FL', status:'hot', score:79, byAria:true, needsReply:false, time:'1h', snippet:'Asked about waterfront condos over $2M' },\n      { id:'l4', name:'Lisa Wong', source:'Zillow', location:'San Diego, CA', status:'hot', score:84, byAria:true, needsReply:true, time:'1h', snippet:'Wants a second viewing of the La Jolla home' },\n      { id:'l5', name:'Anthony Russo', source:'CRM Import', location:'Boston, MA', status:'warm', score:67, byAria:true, needsReply:false, time:'3h', snippet:'Aria nurturing \\u2014 comparing two neighborhoods' },\n      { id:'l6', name:'David Okafor', source:'Facebook Ad', location:'Denver, CO', status:'warm', score:64, byAria:true, needsReply:false, time:'5h', snippet:'Still deciding on timeline, leaning Q3' },\n      { id:'l7', name:'Sarah Mitchell', source:'Realtor.com', location:'Phoenix, AZ', status:'warm', score:58, byAria:true, needsReply:false, time:'Yesterday', snippet:'Re-engaged after Aria\\u2019s follow-up sequence' },\n      { id:'l8', name:'James Park', source:'Website Form', location:'Portland, OR', status:'warm', score:51, byAria:true, needsReply:false, time:'Yesterday', snippet:'Browsing 3bd homes, no budget confirmed yet' },\n      { id:'l9', name:'Tom Bradley', source:'WhatsApp', location:'Tampa, FL', status:'cold', score:31, byAria:true, needsReply:false, time:'2d', snippet:'In reactivation drip \\u2014 opened 2 emails' },\n      { id:'l10', name:'Rachel Green', source:'Facebook Ad', location:'Nashville, TN', status:'cold', score:22, byAria:false, needsReply:false, time:'4d', snippet:'Just exploring, no timeline shared' }\n    ];\n  }\n\n  statusMap(s) {\n    if (s === 'hot') return { color:'#1fae54', bg:'rgba(52,199,89,0.12)', label:'HOT' };\n    if (s === 'warm') return { color:'#d98a00', bg:'rgba(245,166,35,0.14)', label:'WARM' };\n    return { color:'#8e8e93', bg:'rgba(142,142,147,0.14)', label:'COLD' };\n  }\n\n  avatarPalette(i) {\n    const p = [\n      ['#e3effd','#0a6bd6'],['#fde7ef','#c2185b'],['#eaf6ec','#1fae54'],\n      ['#fff2dd','#b87503'],['#eee9fb','#6033c6'],['#e6f4f6','#0a7d8c'],\n      ['#fde9e7','#c0392b'],['#eef0f5','#42526e'],['#f0eafb','#7b2fc6'],['#e8f0fe','#1d4ed8']\n    ];\n    return p[i % p.length];\n  }\n\n  initials(name) {\n    return name.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();\n  }\n\n  decorate(ld, i) {\n    const sm = this.statusMap(ld.status);\n    const av = this.avatarPalette(i);\n    return Object.assign({}, ld, {\n      statusColor: sm.color, statusBg: sm.bg, statusLabel: sm.label,\n      avatarBg: av[0], avatarColor: av[1],\n      initials: this.initials(ld.name),\n      scorePct: ld.score + '%',\n      gaugeGradient: 'conic-gradient(' + sm.color + ' ' + (ld.score*3.6) + 'deg, #eaeaee 0deg)',\n      onClick: () => this.setState({ screen:'detail', selectedId: ld.id, aiOn: true, draft:'' })\n    });\n  }\n\n  getThread(ld) {\n    if (this.state.threads && this.state.threads[ld.id]) return this.state.threads[ld.id];\n    if (ld.thread) return ld.thread;\n    return [\n      {from:'aria',text:'Hi ' + ld.name.split(' ')[0] + '! I\\u2019m Aria. I saw your interest in homes around ' + ld.location + ' \\u2014 what budget range are you working with?',time:'2d ago'},\n      {from:'lead',text:'Hi! Still figuring that out, just starting to look around.',time:'2d ago'},\n      {from:'aria',text:'No problem at all \\u2014 I\\u2019ll send a few options across price points so you can get a feel for the market. Any must-haves like bedrooms or a yard?',time:'2d ago',reasoning:'Early-stage lead. Keeping it low-pressure while gathering must-haves to refine scoring.'}\n    ];\n  }\n\n  decorateMsg(m) {\n    const isLead = m.from === 'lead';\n    const isAria = m.from === 'aria';\n    const senderName = isLead ? '' : (isAria ? 'Aria' : 'You');\n    return {\n      align: isLead ? 'flex-start' : 'flex-end',\n      sender: senderName,\n      showSender: !isLead,\n      senderColor: isAria ? '#007aff' : '#34c759',\n      bubbleBg: isLead ? '#ffffff' : (isAria ? '#eef4ff' : '#34c759'),\n      bubbleColor: isLead ? '#1d1d1f' : (isAria ? '#16306b' : '#ffffff'),\n      bubbleBorder: isLead ? '1px solid #e9e9ec' : 'none',\n      radius: isLead ? '4px 14px 14px 14px' : '14px 4px 14px 14px',\n      text: m.text,\n      time: m.time,\n      reasoning: m.reasoning || ''\n    };\n  }\n\n  renderVals() {\n    const raw = this.leadsData();\n    const leads = raw.map((l,i) => this.decorate(l,i));\n    const byId = {};\n    leads.forEach(l => byId[l.id] = l);\n    const sel = byId[this.state.selectedId] || leads[0];\n\n    const counts = {\n      all: leads.length,\n      hot: leads.filter(l=>l.status==='hot').length,\n      warm: leads.filter(l=>l.status==='warm').length,\n      cold: leads.filter(l=>l.status==='cold').length,\n      needs: leads.filter(l=>l.needsReply).length\n    };\n\n    const segDefs = [\n      {key:'all',label:'All leads',dot:'#c7c7cc',count:counts.all},\n      {key:'needs',label:'Needs reply',dot:'#007aff',count:counts.needs},\n      {key:'hot',label:'Hot',dot:'#34c759',count:counts.hot},\n      {key:'warm',label:'Warm',dot:'#f5a623',count:counts.warm},\n      {key:'cold',label:'Cold',dot:'#c7c7cc',count:counts.cold}\n    ];\n    const segments = segDefs.map(s => {\n      const active = this.state.filter === s.key;\n      return Object.assign({}, s, {\n        onClick: () => this.setState({ filter: s.key }),\n        rowStyle: 'display:flex; align-items:center; justify-content:space-between; padding:8px 8px; font-size:12.5px; font-weight:' + (active?'600':'500') + '; color:' + (active?'#1d1d1f':'#48484a') + '; background:' + (active?'#eef0f3':'transparent') + '; border-radius:7px; cursor:pointer; margin-bottom:1px;'\n      });\n    });\n\n    let visibleLeads = leads;\n    const f = this.state.filter;\n    if (f === 'needs') visibleLeads = leads.filter(l=>l.needsReply);\n    else if (f === 'hot' || f === 'warm' || f === 'cold') visibleLeads = leads.filter(l=>l.status===f);\n\n    const sources = [\n      {label:'Zillow',count:3},{label:'WhatsApp',count:2},{label:'Website Form',count:2},\n      {label:'Facebook Ad',count:2},{label:'Realtor.com',count:1}\n    ];\n\n    const stats = [\n      {label:'Hot',value:counts.hot,delta:'+2',deltaColor:'#1fae54',dot:'#34c759'},\n      {label:'Warm',value:counts.warm,delta:'+1',deltaColor:'#1fae54',dot:'#f5a623'},\n      {label:'Cold',value:counts.cold,delta:'\\u22121',deltaColor:'#86868b',dot:'#c7c7cc'},\n      {label:'Needs reply',value:counts.needs,delta:'now',deltaColor:'#007aff',dot:'#007aff'}\n    ];\n\n    const suggestions = [\n      {accent:'#34c759',title:'Marcus Chen wants a Saturday tour',body:'Hot lead, pre-approved at $1.4M. Confirm the time before a competitor does.',onClick:()=>this.setState({screen:'detail',selectedId:'l1',aiOn:true,draft:''})},\n      {accent:'#34c759',title:'Lisa Wong requested a 2nd viewing',body:'La Jolla home. She\\u2019s signaling strong buying intent \\u2014 worth a personal call.',onClick:()=>this.setState({screen:'detail',selectedId:'l4',aiOn:true,draft:''})},\n      {accent:'#f5a623',title:'Anthony Russo is comparing areas',body:'Aria is nurturing, but a neighborhood guide from you could tip him hot.',onClick:()=>this.setState({screen:'detail',selectedId:'l5',aiOn:true,draft:''})}\n    ];\n\n    // messages for selected lead\n    const thread = this.getThread(sel);\n    const messages = thread.map(m => this.decorateMsg(m));\n    const suggestedReplies = (sel.suggested || [\n      'Happy to help you narrow things down \\u2014 want me to set up a quick call this week?',\n      'I can send a tailored shortlist for ' + sel.location + '. Should I focus on a particular neighborhood?'\n    ]).map(t => ({ text:t, onClick: () => this.setState({ aiOn:false, draft:t }) }));\n\n    const aiOn = this.state.aiOn;\n\n    // handoff data\n    const talkingPoints = sel.talkingPoints || [\n      'Lead is still early-stage \\u2014 focus on building rapport over closing.',\n      'Confirm budget and timeline, which Aria hasn\\u2019t fully captured yet.',\n      'Offer a curated shortlist for ' + sel.location + ' to re-engage.'\n    ];\n    const recap = thread.slice(-3).map(m => {\n      const d = this.decorateMsg(m);\n      return { align:d.align, sender: m.from==='lead'? sel.name.split(' ')[0] : d.sender, senderColor:d.senderColor, bubbleBg:d.bubbleBg, bubbleColor:d.bubbleColor, bubbleBorder:d.bubbleBorder, text:d.text };\n    });\n\n    const navInboxStyle = 'width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:' + (this.state.screen==='dashboard'?'#007aff':'#86868b') + '; background:' + (this.state.screen==='dashboard'?'#e8f0fe':'transparent') + '; cursor:pointer;';\n\n    const composerDisabled = aiOn;\n    return {\n      isDashboard: this.state.screen === 'dashboard',\n      isDetail: this.state.screen === 'detail',\n      isHandoff: this.state.screen === 'handoff',\n      navInboxStyle,\n      segments, sources, stats, visibleLeads, suggestions,\n      briefing: 'Good morning, Jordan. You have ' + counts.hot + ' hot leads waiting — Marcus Chen and Lisa Wong both want tours this weekend. I qualified 47 new leads overnight and moved 3 from warm to hot. Marcus is your highest-priority reply right now.',\n      sel,\n      messages, suggestedReplies, aiOn,\n      talkingPoints, recap,\n      draft: this.state.draft,\n      composerBg: aiOn ? '#f7f7f9' : '#ffffff',\n      composerBorder: aiOn ? '#ededf0' : '#cfd8e8',\n      composerPlaceholder: aiOn ? 'Aria is handling this conversation — switch to “You handle” to type' : 'Type your reply to ' + sel.name.split(' ')[0] + '…',\n      composerDisabled,\n      sendBtnStyle: 'width:34px; height:34px; flex:none; border-radius:9px; display:flex; align-items:center; justify-content:center; color:#fff; background:' + ((!aiOn && this.state.draft.trim()) ? '#007aff' : '#c7c7cc') + '; cursor:' + ((!aiOn && this.state.draft.trim()) ? 'pointer' : 'default') + ';',\n      aiTabStyle: 'display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:6px 11px; border-radius:7px; cursor:pointer; color:' + (aiOn?'#1d1d1f':'#86868b') + '; background:' + (aiOn?'#fff':'transparent') + '; box-shadow:' + (aiOn?'0 1px 2px rgba(0,0,0,0.08)':'none') + ';',\n      humanTabStyle: 'font-size:12px; font-weight:600; padding:6px 11px; border-radius:7px; cursor:pointer; color:' + (!aiOn?'#1d1d1f':'#86868b') + '; background:' + (!aiOn?'#fff':'transparent') + '; box-shadow:' + (!aiOn?'0 1px 2px rgba(0,0,0,0.08)':'none') + ';',\n      goDashboard: () => this.setState({ screen:'dashboard' }),\n      openHandoff: () => this.setState({ screen:'handoff' }),\n      backToDetail: () => this.setState({ screen:'detail' }),\n      acceptHandoff: () => this.setState({ screen:'detail', aiOn:false }),\n      setAiOn: () => this.setState({ aiOn:true }),\n      setAiOff: () => this.setState({ aiOn:false }),\n      onDraft: (e) => this.setState({ draft: e.target.value }),\n      onKey: (e) => { if (e.key === 'Enter') this.send(); },\n      send: () => this.send()\n    };\n  }\n\n  send() {\n    if (this.state.aiOn) return;\n    const text = this.state.draft.trim();\n    if (!text) return;\n    const sel = this.leadsData().find(l => l.id === this.state.selectedId);\n    const base = (this.state.threads && this.state.threads[this.state.selectedId]) || this.getThread(this.decorate(sel,0));\n    const next = base.concat([{ from:'agent', text, time:'now' }]);\n    const threads = Object.assign({}, this.state.threads, { [this.state.selectedId]: next });\n    this.setState({ threads, draft:'' });\n  }\n}\n<\u002Fscript>\n\n\n<\u002Fbody><\u002Fhtml>"
+  </script>
 </body>
 </html>
